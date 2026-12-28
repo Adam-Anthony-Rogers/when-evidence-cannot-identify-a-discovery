@@ -1,0 +1,1197 @@
+% Standalone source. Compile with Tectonic, or XeLaTeX twice (TeX Live).
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,array,xcolor,tikz,fancyhdr}
+\usepackage{lmodern}
+\renewcommand{\sfdefault}{lmss}
+\usepackage{microtype}
+\usepackage[unicode,colorlinks=true,bookmarksopen=false]{hyperref}
+\definecolor{ink}{HTML}{153148}
+\definecolor{teal}{HTML}{006C69}
+\definecolor{copper}{HTML}{AD4B25}
+\definecolor{slate}{HTML}{455E70}
+\definecolor{wash}{HTML}{EBF5F3}
+\definecolor{line}{HTML}{BDD1D2}
+\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={When Evidence Cannot Identify a Discovery},pdfauthor={Adam Anthony Rogers},pdfsubject={Quotiens Research Series, Fort Worth, Texas, 28 December 2026}}
+\newcommand{\running}{Methodology}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}QUOTIENS RESEARCH SERIES}
+\fancyhead[R]{\sffamily\small\color{slate}\running}
+\fancyfoot[L]{\sffamily\small\color{slate}Adam Anthony Rogers\quad / \quad Published 28 December 2026}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\color{line}\hrule width \headwidth height .6pt}
+\setlength\parindent{0pt}\setlength\parskip{5.7pt}
+\setlength{\emergencystretch}{2.8em}
+\renewcommand{\arraystretch}{1.2}
+\linespread{1.08}\raggedbottom
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\pg}[4]{\clearpage\fontsize{11.8}{14.8}\selectfont\renewcommand{\running}{#2}\pdfbookmark[1]{#3}{#1}\phantomsection\label{#1}\noindent{\color{copper}\sffamily\bfseries\small #4\par}\vspace{2pt}{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont #3\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\par\medskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\par\endgroup}
+\newcommand{\src}[1]{\par\vfill{\small\color{slate}\noindent\textcolor{line}{\rule{\linewidth}{.65pt}}\par\smallskip\textsf{#1}\par}}
+\newcommand{\lab}[1]{{\leavevmode\sffamily\bfseries\color{ink}#1}}
+\newcommand{\cc}[1]{\href{https://conjectures.claude.com/genome-gazing/#1}{C#1}}
+\newcommand{\tech}{\hyperref[refs]{Yoon et al.}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\refp}[1]{\hyperref[#1]{p.\,\pageref*{#1}}}
+\newcommand{\by}[1]{{\color{teal}\bfseries\sffamily #1}\enspace}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\newcommand{\N}{\mathcal N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\pf}{\textit{Proof.}\enspace}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{When Evidence Cannot Identify a Discovery}{start}
+{\sffamily\bfseries\color{teal}QUOTIENS RESEARCH SERIES\hfill\small MATHEMATICAL METHODS\par}
+\vspace{5pt}{\color{teal}\hrule height 1.6pt}\vspace{22pt}
+{\sffamily\bfseries\color{ink}\fontsize{33}{37}\selectfont When Evidence Cannot\\Identify a Discovery\par}
+\vspace{6pt}
+{\sffamily\color{teal}\fontsize{17}{21}\selectfont Recorded Analysis of ten scientific conjectures\\from Anthropic's Claude Conjectures catalogue\par}
+\vspace{14pt}
+{\large\bfseries Adam Anthony Rogers}\par
+{\color{slate}Swanson Reed, Fort Worth, Texas, USA}\par\smallskip{\sffamily\small\color{teal}Published 28 December 2026}\par
+\vspace{12pt}
+\sub{Abstract}
+Two completions of a record of 818 human DNA duplications differ in the origin of one untraced event. The maternal share inside genomic hotspots exceeds the outside share by $38/28{,}860$ in one completion and falls short by $1/28{,}860$ in the other. Every admissible completion preserves a maternal majority inside hotspots if the assigned labels are correct.
+
+A model can recover the reported claim while failing to distinguish the two histories. We propose adding a discrimination test to conjecture review. For finite measurements with unknown dependence, ambiguous reports and different failure patterns under the two hypotheses, we derive the exact minimax risk, an attaining test and a matching pair of adverse laws.
+
+We apply the method to ten entries in Anthropic's Claude Conjectures. With 33 untraced hotspot calls and 36 error-free checks, the best fixed allocation under a monotone rule raises minimum power from 54.34\% for equal sampling to 58.44\% at a 5\% false-positive limit. Distinguishing a nonpositive advantage from one of at least ten percentage points with certainty requires 348 checks in the worst case. Resolving every sign requires 422.
+
+For a separate claim, a stationary neutral model produces a positive slope after filtering. We give a cross-sample test of that alternative. A finite enumeration shows what one additional recorded count can resolve. A paired Claude experiment to measure the effect of prompting remains prospective.
+\vfill
+{\color{line}\hrule}\smallskip
+{\small\color{slate}\sffamily Partial identification\quad / \quad Robust testing\quad / \quad Experimental design\quad / \quad AI for science\par
+\textcopyright\ 2026 Adam Anthony Rogers\quad /\quad Quotiens Research Series\par}
+
+\pg{map}{I \quad The identification problem}{One hidden label reverses the comparison}{OPENING COUNTEREXAMPLE \quad / \quad CONJECTURE 152}
+Among 78 recorded hotspot duplications, 41 are assigned to the maternal chromosome. Fix the number assigned paternal at four, leaving 33 untraced. Among 740 outside, 107 are assigned maternal, 244 paternal and 389 remain untraced. Keep every assigned label fixed. Give every untraced hotspot event a paternal origin. Write $y$ for the completed maternal count outside.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+\lab{Completion of the 389 outside labels}&\lab{Total $y$}&\lab{Inside share minus outside share}\\\midrule
+281 maternal, 108 paternal&388&$41/78-388/740=38/28860$\\[3pt]
+282 maternal, 107 paternal&389&$41/78-389/740=-1/28860$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Keep the same 281 maternal events in both rows and switch one additional label. If $R$ retains the reported assignments and tracing indicators and $Q$ asks whether the complete regional difference is positive, these histories satisfy
+\[
+  \boxed{R(x_1)=R(x_2),\qquad Q(x_1)=1,\qquad Q(x_2)=0.}
+\]
+The inside majority survives because $41>78/2$. Greater maternal representation inside than outside is a separate question. The construction tests this stronger reading under unrestricted completion. It leaves the reported comparison among traced events intact.
+
+\key{\lab{Proposed improvement.} Apply Recorded Analysis before promoting a pattern to an explanation. State the precise claim, try to reverse it while preserving the record, then report what survives and what would settle the remaining question. The seven steps appear on \refp{protocol}, with an exact stopping rule on \refp{worked}.}
+
+\sub{Ten questions for the same test}
+{\small\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}lYr@{\hspace{12pt}}lYr@{}}
+\toprule
+\lab{ID}&\lab{Distinction}&\lab{Page}&\lab{ID}&\lab{Distinction}&\lab{Page}\\\midrule
+\cc{152}&Majority or enrichment&\pageref{c152}&\cc{125}&Change or turnover&\pageref{c125}\\
+\cc{233}&Phase or neuronal field&\pageref{c233}&\cc{75}&Linkage or physical order&\pageref{c75}\\
+\cc{22}&Abundance or function&\pageref{c22}&\cc{60}&Molecules or cells&\pageref{c60}\\
+\cc{273}&Recurrence or simultaneity&\pageref{c273}&\cc{266}&Supply or retention&\pageref{c266}\\
+\cc{290}&Markers or shared origin&\pageref{c290}&\cc{237}&Reported or true labels&\pageref{c237}\\
+\bottomrule
+\end{tabularx}}
+\src{The choice $p=4$ is admissible. The same reversal works for $1\le p\le4$. See \cc{152}, Fig.\ 4 and Section 11. Theorem 1 on \refp{theorem} concerns new measurements. For audit costs see \refp{budgets}. The source index is on \refp{checks}. Six additional applications appear on pp.\ \pageref{found1}--\pageref{found3}. The examples do not estimate a catalogue-wide failure rate.}
+
+\pg{intro}{I \quad The published benchmark}{What Anthropic actually measures}{1 \quad RESEARCH QUESTION}
+A model could recover the traced comparison behind \refp{map} perfectly from either completion. Can a discovery benchmark tell us whether the same evidence settles the all-event question? To answer, we first separate the tasks Anthropic evaluates.
+
+Anthropic describes a programme of computer-assisted conjecture generation with human curation. Its technical report describes approximately 690 highly ranked leads reviewed by 17 scientists. Claims were narrowed in light of evidence. The final selection considered plausibility, novelty, quality and impact. A separate exercise rated significance assuming a supported claim true. Conflating those two steps would misstate how candidates were selected.
+
+\sub{Rederivation has a specific endpoint}
+In the published benchmark, models received masked evidence for 270 conjectures. Seven models made 20 attempts per test. A grader assessed recovery of five to ten claims. Model 7 stated the central claim in 99.7\% of attempts and recovered at least 90\% of the claims for 89\% of conjectures. With evidence withheld it stated the central claim of only one conjecture. These percentages concern attempts and conjectures respectively. Neither is an estimate of the fraction of true mechanisms.
+
+The authors also varied the evidence supplied, compared narrowed and original claims, checked recall and used familiar systems as look-alike controls for 12 leads. A specificity check of that kind can expose a tendency to announce novelty. The more demanding comparison here holds the retained evidence law fixed and varies the causal or historical answer inside the same case.
+
+\sub{Where Recorded Analysis would enter}
+The published selection and rederivation methods do not specify a required, target-by-target bound on the best discrimination achievable against an explicit rival class. This is a missing reported quantity. The reports often discuss rival mechanisms, and four other examples in the technical report received experimental validation. We propose adding the seven-step Recorded Analysis test at claim selection and repeating it when the evidence changes. For each claim publish a rival, a bound and the observation that changes the verdict. The next page shows how to evaluate that addition separately from rederivation.
+\src{Anthropic, Introducing Claude Conjectures, sections 1--2. \tech, printed pp.\ 11--12, 18--19, 31 and 37, Fig.\ 4i--k and Supplementary Fig.\ 8a--h on p.\ 49. The source and its controls are discussed separately from our proposed extension.}
+
+\pg{paired}{I \quad The published benchmark}{Why rederivation can be perfect}{2 \quad A PAIRED TEST}
+Let $W$ label a history and $Y$ the full input, including informative tools, databases and auxiliary measurements. Given $Y$, let the procedure generate an answer $D$ by a common randomized rule under both histories.
+
+\sub{Proposition 1 \quad Recovery alone cannot certify discrimination}
+Take two histories with the same input law and opposite binary answers. Any randomized procedure has the same distribution of outputs under the two histories. Its average error for equally likely histories is $1/2$ if required to choose one answer. Meanwhile it can achieve any prescribed probability $r\in[0,1]$ of stating the catalogue's preferred answer under both histories.
+
+\pf For every event $B$ of outputs, the probability is $\int K(B\mid y)\,dP_W(y)$ for a common kernel $K$. Equality of the input laws gives equality of these integrals. If the probability of choosing answer one is $r$, the two error probabilities are $r$ and $1-r$. A coin with parameter $r$ attains the stated recovery rate.\done
+
+The argument survives regrading, debate and conditioning on any positive-probability event measurable in the common experiment. A new measurement changes that experiment.
+
+\sub{A benchmark with a negative control inside each case}
+Construct two generators that agree on all allowed inputs, including controls, and disagree on the target. Credit a correct report of ambiguity. Then release a distinguishing channel and score whether the answer changes appropriately.
+
+Fix $p=4$ as on \refp{worked}. Choose between two stipulated completions with equal prior probabilities. The visible table gives error $1/2$. Now reveal the identity and origin of one uniformly chosen unresolved event. If the rivals disagree on $d$ of 422 labels, the optimal error is $(422-d)/844$. A distinguishing draw settles the pair. Every other draw leaves the odds equal.
+
+For the opening pair, $d=1$ and the error is $49.88\%$. For the pair on \refp{c152c}, $d=389$ and the error is $3.91\%$. The same measurement has very different value against different rivals.
+
+\key{\lab{Falsifiable consequence.} If a classifier beats chance in expectation on a balanced, supposedly identical-law pair, some input differs, the sampling protocol leaks the label, or the claimed equality is wrong. A finite above-chance score alone needs a sampling assessment.}
+\src{The 99.7\% result on the preceding page is a reported benchmark statistic. No particular Claude model was run here. Proposition 1 is a data-processing argument.}
+
+\pg{framework}{I \quad The published benchmark}{The mathematical question}{3 \quad RECORDS, LAWS AND TARGETS}
+Fix an admissible set $\mathcal X$ of histories. A record is a map $R:\mathcal X\to\mathcal Y$ and the scientific target is $Q:\mathcal X\to\mathcal Q$. The \emph{fibre} of an observed $y$ consists of histories that could have produced it. The sharp answer set is
+\[
+  \mathcal I(y)=\{Q(x):x\in\mathcal X,\ R(x)=y\}.
+\]
+An empty set rejects the model and record jointly. A singleton answers the question. For all attainable records the criterion is
+\[
+ \boxed{\quad R(x)=R(x')\ \Longrightarrow\ Q(x)=Q(x').\quad}
+\]
+Indeed this is precisely the condition for $Q$ to factor through $R$ as a set map. If the answer is scalar and bounded, the midpoint of the extreme limits minimizes worst absolute loss, with error half the diameter. A disconnected set can exclude zero even when its midpoint is zero.
+
+\sub{An observation and its law are different objects}
+If $R$ is stochastic, write $P_x$ for the distribution of the \emph{entire} observed record given $x$. Two overlapping likelihoods can separate under replication. Equality $P_x=P_{x'}$ entails $P_x^{\otimes n}=P_{x'}^{\otimes n}$ for every independent sample size. For dependent sampling one needs equality of the joint process or of its sequential conditional kernels on all reachable histories. A shared one-time marginal alone is insufficient.
+
+For a pair of known finite laws the minimum sum of the two testing errors is
+\[
+ \sum_y\min\{P_x(y),P_{x'}(y)\}=1-\tv(P_x,P_{x'}).
+\]
+At each observation choose the history assigning it the larger probability, breaking ties arbitrarily. This equality quantifies how much a rival has to differ to become detectable.
+
+\sub{A discipline for using counterexamples}
+We distinguish a pair preserving a reported summary, a pair preserving every observation under a named model, and a pair realized by fully specified organisms or physical systems. A claim about unlimited replication needs equality of the observation laws under the stated model. None of the ten studies below establishes unrestricted physical equivalence.
+\src{Rogers, Principles of Recorded Analysis, 3rd ed., M1--M2. For the statistical background see Rothenberg and Horowitz--Manski, \refp{mathrefs}. We claim no priority for the fibre criterion, two-point testing identity or midpoint rule.}
+
+\pg{model}{II \quad A discrimination theorem}{A measurement model with failures}{4 \quad THE EXPERIMENT}
+After inspecting a record, fix two remaining explanations $H_0,H_1$. We want to know whether a proposed panel of follow-ups can distinguish them. Think of one channel as a complete assay or a block of linked observations. It can contain a vector. The model describes the information available about the panel before its outcome is seen.
+
+\sub{Clean readings, permitted reports and failed channels}
+Let $E=\{1,\ldots,n\}$. Under $H_i$ the clean symbol $X_j$ has known marginal law $P_{ij}$ on a finite alphabet $\mathcal X_{ij}$. Allow \emph{every} joint distribution with those marginals. Dependence inside a channel is already included in its law.
+
+For each clean value $x$ let $\A_{ij}(x)$ be a nonempty subset of the finite report alphabet $\mathcal Y_j$. A reliable report belongs to this set. This permits interval rounding, ambiguous calls or different calibrations under the two hypotheses. Exact reporting corresponds to $\A_{ij}(x)=\{x\}$.
+
+A set $S\in\F_i\subseteq 2^E$ of failed channels can instead report arbitrary symbols. Each family contains $\varnothing$. The choice of set and of all permitted reports may depend on the entire clean vector and use private randomness. The analyst sees only the report $Y$. Write $\M_i$ for the attainable laws of $Y$. Choosing a failure set before seeing the vector is a different experiment.
+
+\sub{The decision and its loss}
+Let $\phi(y)\in[0,1]$ be the probability of choosing $H_1$. The last coin is private. For positive error costs $a,b$ define
+\begin{equation}
+ V(a,b)=\min_\phi\left\{a\max_{L\in\M_0}\ex_L\phi+
+                          b\max_{L\in\M_1}\ex_L(1-\phi)\right\}.
+\end{equation}
+Put $m=\min(a,b)$. A constant decision costs $m$. Equal prior error is $V(1,1)/2$. No distribution over the possible dependence structures is needed.
+\key{\lab{Where the assumption matters.} Known linkage must be retained inside a block or enforced separately. Permitting arbitrary dependence enlarges a more constrained model. The resulting risk is then an upper bound and its impossibility witness need not remain feasible.}
+\src{All alphabets in Theorems 1 and 2 are finite. The continuous MRI calculation later in the paper is proved directly. A binary decision derived from it can be used as a finite channel.}
+
+\pg{theorem}{II \quad A discrimination theorem}{The exact price of ambiguity}{5 \quad THEOREM 1}
+For each channel join a clean symbol $x$ under $H_0$ to $z$ under $H_1$ if their allowed reports intersect. Define its weighted overlap by the capacitated matching problem
+\begin{equation}
+ c_j=\max_{\pi\ge0}\sum_{x,z}\pi_{xz},\quad
+ \sum_z\pi_{xz}\le aP_{0j}(x),\quad
+ \sum_x\pi_{xz}\le bP_{1j}(z),
+\end{equation}
+with $\pi_{xz}=0$ off these edges. For exact reporting this is simply $\sum_y\min(aP_{0j}(y),bP_{1j}(y))$. Let $U_{ST}=E\setminus(S\cup T)$, the channels that must work under both failure patterns. Write $w(U)=\sum_{j\in U}w_j$.
+
+\sub{Theorem 1 \quad Matching individual readings and covering failures}
+In the experiment of Section 4 the optimal risk is
+\begin{equation}
+ \boxed{\displaystyle V(a,b)=\min\left\{m,\ \min_{w\ge0}
+  \left\{\sum_j c_jw_j:\ w(U_{ST})\ge1\quad
+             \forall (S,T)\in\F_0\times\F_1\right\}\right\}.}
+\end{equation}
+An infeasible minimum is $+\infty$. The value also equals the largest possible overlap of the two scaled output laws,
+\[
+ \max_{L_0\in\M_0,L_1\in\M_1}\ \sum_y\min\{aL_0(y),bL_1(y)\}.
+\]
+Both sides are attained. The proof gives an explicit test and a construction of the two laws, including their clean readings and failures.
+
+\sub{What the formula says}
+A weight assignment must leave at least one unit of weight after \emph{any pair} of permitted failures. A unit of weight on channel $j$ costs its ambiguous mass $c_j$. The optimal assignment can use fractions. All weights may be capped at one since this preserves every covering inequality.
+
+With $a=b=1$, a value of one certifies two identical output laws. Zero means that a zero-error decision is possible. Intermediate values quantify the sharp risk between those limits. With unequal costs, reaching $m$ implies domination of one scaled law by the other at an attaining pair. It need not imply equality of probabilities.
+\src{The two optimizations have different roles. Equation (2) uses the possible reports of one channel. Equation (3) uses only their optimal values and which channels can fail together. The proof occupies the next two pages.}
+
+\pg{upper}{II \quad A discrimination theorem}{Constructing a test that attains the bound}{5.1 \quad PROOF OF THEOREM 1}
+\sub{Step 1 \quad Solve the local reporting problem}
+The dual of (2) assigns nonnegative prices $u_x,v_z$ to symbols on the two sides. Each allowed edge requires $u_x+v_z\ge1$. The objective is
+\[
+ a\sum_xP_{0j}(x)u_x+b\sum_zP_{1j}(z)v_z .
+\]
+Finite linear programming duality gives minimum $c_j$. Truncate each price to one. For each report $y$ choose $f_j(y)\in[0,1]$ so that
+\[
+ \max_{z:\,y\in\A_{1j}(z)}(1-v_z)
+ \ \le\ f_j(y)\ \le\
+ \min_{x:\,y\in\A_{0j}(x)}u_x ,
+\]
+using zero and one for the respective empty bounds. Every pair imposing both bounds is an edge, so this interval is nonempty. The worst allowed local probabilities of the two errors are bounded by $u_x$ and $v_z$. Conversely any such function induces feasible prices by taking these two worst errors. Thus the local bound is exact.
+
+\sub{Step 2 \quad Combine the local tests}
+For feasible $w$ use the randomized decision
+\begin{equation}
+ \phi(y)=\min\left(1,\ \min_{S\in\F_0}\sum_{j\notin S}w_j f_j(y_j)\right).
+\end{equation}
+Under $H_0$, use the actual failed set in the inner minimum. This bounds $\phi$ above by $\sum_jw_j u_{j,X_j}$, where we have restored the channel index on the prices.
+
+Under $H_1$, write $T$ for the actual failed set. Every candidate $S$ gives
+\[
+ \sum_{j\notin S} w_jf_j(y_j)
+ \ \ge\sum_{j\in U_{ST}} w_j(1-v_{j,X_j})
+ \ \ge 1-\sum_jw_j v_{j,X_j}.
+\]
+The right side survives clipping at one. Hence $1-\phi$ is bounded by the last sum. Take expectations under the two adverse laws separately and add with weights $a,b$. The result is at most $\sum_j w_jc_j$. Choose the cheaper constant rule if the cover is infeasible or costs at least $m$.
+\src{Nothing in this direction requires independence. The decision uses the reported symbols and the permitted mask families. It does not need to discover which individual measurements failed.}
+
+\pg{lower}{II \quad A discrimination theorem}{Constructing indistinguishable mass}{5.2 \quad PROOF OF THEOREM 1}
+The dual of the inner minimum in (3) allocates nonnegative mass $\lambda_{ST}$ to pairs of masks. Add a total mass cap $m$. The programme is
+\begin{equation}
+ \max\sum_{S,T}\lambda_{ST},\qquad
+ d_j:=\sum_{S,T:\,j\in U_{ST}}\lambda_{ST}\le c_j,\qquad
+ \sum_{S,T}\lambda_{ST}\le m .
+\end{equation}
+Its value $v$ is the right side of (3) by duality and scaling. If some $U_{ST}$ is empty, place all $m$ there. Otherwise all variables are bounded even before the cap.
+
+\sub{Step 3 \quad Couple the two scaled experiments}
+Start with total mass $a_0=a$ on one side and $a_1=b$ on the other. Pair mass $\lambda_{ST}$ across the sides for each mask pair. Leave mass $a_i-v$ unpaired on side $i$. Scale an optimal local matching to mass $d_j$ and call the resulting measure $\gamma_j$, with marginals $\gamma_{ij}$. Use zero when $d_j=0$.
+
+On paired pieces where $j\in U_{ST}$ draw the two clean symbols jointly from $\gamma_j/d_j$ and release a common allowed symbol. On all other pieces, including the unpaired remainder, draw the clean symbol on side $i$ from
+\[
+             \frac{a_iP_{ij}-\gamma_{ij}}{a_i-d_j}.
+\]
+An expression with zero denominator is needed only on a null piece. Choose the coordinates independently conditional on the piece. Their total clean masses are exactly $a_iP_{ij}$.
+
+On a paired coordinate with only one failure, copy the reliable side's permitted report onto the failed side. If both fail, output the same arbitrary symbol. On unpaired mass use any reliable report. Every paired piece now agrees in all coordinates.
+
+\sub{Step 4 \quad Return to separate experiments}
+Normalize each side and condition its masks and reports on its own clean vector. These finite conditional distributions are admissible kernels. The coupling requires no communication between experiments. On the common mass, errors $\phi$ and $1-\phi$ sum to one. Every test therefore costs at least $v$. The upper bound on the previous page proves optimality and the overlap assertion.\done
+\src{This construction relies on the freedom to correlate channels and to choose failures after the clean readings are known. With fixed joint laws the residual draws can break admissibility.}
+
+\pg{composite}{II \quad A discrimination theorem}{Uncertain calibration and linked channels}{6 \quad THEOREM 2}
+A separate uncertainty interval for every measurement can discard calibration information. Let $K_i$ be a nonempty compact convex set of \emph{whole lists} of clean marginal laws under $H_i$. The two sides may choose their lists separately. For any one choice, retain all couplings and reporting rules of Section 4.
+
+\sub{Theorem 2 \quad One rule for a family of marginal laws}
+If $V_P$ denotes (3) with the lists fixed, the robust value is
+\begin{equation}
+       V_K=\max_{P\in K_0\times K_1} V_P .
+\end{equation}
+One test guarantees this bound for all lists simultaneously. To obtain it, minimize the worst price over $K_0\times K_1$ using a single set of cover weights and scaled local prices.
+
+\pf If a survivor set is empty the constant rule settles the assertion. Otherwise restrict $0\le w_j\le1$ and use variables $0\le U_{jx},B_{jz}\le w_j$ with $U_{jx}+B_{jz}\ge w_j$ on every edge of channel $j$. Together with the covering constraints these form a compact convex polytope. The price
+\[
+  G=\sum_j\left(a\sum_x P_{0j}(x)U_{jx}+b\sum_z P_{1j}(z)B_{jz}\right)
+\]
+is bilinear in the two lists and prices. The minimax theorem interchanges minimum over this polytope and maximum over $K_0\times K_1$. For fixed lists the inner minimum equals the cover cost by the local dual. Taking the minimum with $m$ commutes with the maximum. If the resulting cost is below $m$, construct $f_j$ from $U/w_j,B/w_j$ in Step 1 and use (4), ignoring zero weights. Otherwise use a constant decision. This proves achievability. A maximizing pair of lists in Theorem 1 gives the converse.\done
+
+\sub{Why using a single calibration matters}
+With exact reports and no failures, take two zero bits under $H_0$. Under $H_1$ let their success probabilities be $(p,1-p)$ with $p\in[0,1]$. Each bit separately can be uninformative. Their sum of success probabilities is always one. A uniformly chosen bit has sum of errors $1/2$. Taking $p=1/2$ and perfectly coincident bits attains this lower bound. Freeing the two probabilities independently would give one.
+\src{If the two hypotheses must share one calibration parameter, the supremum of a combined risk can differ from the sum of two suprema. Equation (6) uses the latter. The minimax step is the standard compact convex theorem of Sion.}
+
+\pg{design}{II \quad A discrimination theorem}{How many measurements suffice?}{7 \quad A SHARP DESIGN RULE}
+Let $\F_i$ consist exactly of subsets of size at most $k_i$, a nonnegative integer. Put $d=k_0+k_1$. For fixed marginals order the overlaps $c_{(1)}\le\cdots\le c_{(n)}$. If $n\le d$ the value is $m$. Otherwise
+\begin{equation}
+ V=\min\left\{m,\ \min_{d<s\le n}\frac{\sum_{j=1}^s c_{(j)}}{s-d}\right\}.
+\end{equation}
+
+\pf Any set of $d$ positions can be the union of two masks. Thus feasibility means that the sum of the $n-d$ smallest weights is at least one. Rearrange weights in nonincreasing order against nondecreasing costs, which preserves feasibility and weakly reduces cost by swapping inversions. Set $\delta_s=w_s-w_{s+1}$ with $w_{n+1}=0$. The constraint becomes $\sum_s(s-d)_+\delta_s\ge1$, and the cost is $\sum_s\delta_s\sum_{j\le s}c_{(j)}$. Putting all positive increment at a minimizing $s>d$ is optimal.\done
+
+\sub{A price for every target error}
+For a desired weighted risk $\tau<m$ and available channels with purchase costs $p_j>0$, the exact least cost of a fixed design is
+\begin{equation}
+ \min_{J\subseteq E}\left\{\sum_{j\in J}p_j:\ |J|>d,\ 
+                 \sum_{j\in J}(\tau-c_j)\ge d\tau\right\}.
+\end{equation}
+Any successful panel contains a prefix satisfying this inequality by (7). Buying that prefix alone suffices. This assumes unchanged marginal laws and failure budgets when channels are removed. A sequential design can have other costs.
+
+For identical overlaps $c$ and $d>0$, $0<\tau<m$, the answer in channels is
+\[
+ n_{\min}=\max\{d+1,\lceil d\tau/(\tau-c)\rceil\}\quad(c<\tau).
+\]
+No finite panel works if $c\ge\tau$. With $d=0$ one channel suffices iff $c\le\tau$. For zero error, at least $d+1$ channels must have zero overlap. This last result requires disjoint observable support after permitted reporting.
+\src{Equation (7) is the classical Rüger tail expression after the reduction on \refp{literature}. The design interpretation presumes unknown dependence. Independent replications have a different information structure.}
+
+\pg{stress}{II \quad A discrimination theorem}{Why the pattern of failures matters}{8 \quad THREE EXACT CHECKS}
+\sub{Crossed failures}
+Four channels give perfectly opposite clean bits. Under $H_0$ either row of a two-by-two array may fail, and under $H_1$ either column may fail. Every row-column pair leaves exactly one survivor. Each of the four positions can be that survivor. Equation (3) therefore requires $w_j\ge1$ for each $j$ and gives zero risk. Replacing the two rules by a total allowance of four would incorrectly give one. For equal costs and overlap 0.1 per coordinate, the exact answer is 0.4.
+
+\sub{Fractional weights can be essential}
+Consider three channels. At most one may fail under $H_0$ and none under $H_1$. Each surviving pair must have weight at least one. For equal $c_j=0.3$, summing the three constraints gives cost at least $0.45$, attained by three half-weights. An integral cover costs at least $0.60$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[line,line width=1.1pt] (0,0)--(2.8,0)--(1.4,1.65)--cycle;
+\foreach \x/\y/\n in {0/0/1,2.8/0/2,1.4/1.65/3}{
+\node[draw=teal,fill=wash,circle,minimum size=8mm,text=teal] at (\x,\y){$1/2$};}
+\node[anchor=west,text=ink,align=left,text width=8.5cm] at (4,.8){Each edge represents a possible pair of surviving measurements. The two endpoint weights sum to one on every edge.};
+\end{tikzpicture}
+\end{center}
+For an explicit local model, the two class-zero symbols have report sets $\{0\},\{1,2\}$ and masses $(.9,.1)$. The class-one symbols have sets $\{2\},\{0,1\}$ and masses $(.8,.2)$. The first left symbol can only match the second right one. Send $.2$ there and $.1$ from the second left symbol to the first right symbol. This attains the upper bound $.3$.
+
+\sub{Calibration can force randomization}
+With one exact channel and no failures take $P_0=(.5,.3,.2)$ and $P_1$ anywhere between $(.4,.1,.5)$ and $(.1,.5,.4)$. Their midpoint gives overlap $.75$ with $P_0$. An optimal decision there must have form $(0,t,1)$. Its endpoint risks are $.7+.2t$ and $.8-.2t$. Only $t=1/4$ attains $.75$ uniformly. An arbitrary tie rule at the least favourable law can fail.
+\src{Costs are one on both sides. The accompanying solvers check the first two examples against unrestricted finite joint experiments. All numbers on this page are constructed.}
+
+\pg{random}{II \quad A discrimination theorem}{The cost of forbidding random decisions}{9 \quad A STRICT SEPARATION}
+Consider four exact binary channels. Under hypothesis $i$, each clean bit differs from $i$ with probability $1/10$ and dependence is unrestricted. Allow one adaptive replacement on either side. Give both errors unit cost. The three experiments below all have these same clean marginal error rates.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}
+\toprule
+\lab{Decision and failure rule}&\lab{Optimal sum of errors}\\\midrule
+Private randomization, failure index fixed in advance&0.30\\
+Private randomization, index chosen after observation&0.40\\
+Deterministic decision, index chosen after observation&0.60\\\bottomrule
+\end{tabularx}
+\end{center}
+\by{Adaptive failures.} Each overlap is $.2$ and $d=2$, so (7) gives $.4$. Use majority with a fair coin on a tie. A tie can be forced by one clean error. A strict wrong majority needs at least two. Thus conditional loss is at most half the number of clean errors on either side.
+
+\by{Fixed index.} When the unknown index is fixed before sampling, count only the three untouched channels. The same proof gives $.15$ per side. For the converse, average over the four possible fixed indices. Set the replaced report wrong. Among the remaining positions, give each sole error probability $.1$, leaving probability $.7$ for none. Give the masked clean bit its required marginal separately. Both mixtures share a uniform law on tied vectors of total mass $.3$. A worst-case sum is at least this average lower bound.
+
+\by{Deterministic decisions.} Any wrong decision within one change of a constant correct string costs at least $.9$ under perfectly coincident errors. Otherwise only ties remain. Assigning all ties to one side attains $.4+.2$ by disjoint single errors on one side and a uniform pair of errors with mass $.2$ on the other. Markov's inequality bounds these risks above.
+
+If ties split, let $A$ be the union of pairs of ones deciding one and $B$ the union of pairs of zeros deciding zero. Both have size at least two. If either has size two, only one tie favours its decision and the other union has size four. Otherwise both have size at least three. Disjoint single errors at positions in $A$ or $B$ can be pushed into a wrong tie. The sum is at least $(|A|+|B|)/10\ge.6$.\done
+\src{The fixed-index model requires a fixed corrupted position independent of the clean sample, unknown to the statistician. In all three rows the two sides may choose their laws separately.}
+
+\pg{literature}{II \quad A discrimination theorem}{Which part of the theorem is new?}{10 \quad RELATION TO ESTABLISHED RESULTS}
+There is a useful exact translation of (3) into a classical probability problem. Let $Z$ be a random subset of $E$ with inclusion probabilities $c_j/m$. Then
+\begin{equation}
+ \frac{V}{m}=\max\pr\{\,U_{ST}\subseteq Z
+                        \text{ for some }S\in\F_0,\ T\in\F_1\,\}.
+\end{equation}
+The maximum is over all joint inclusion laws. To prove the upper bound assign each successful outcome to one witnessing pair. Its mass multiplied by $m$ is a feasible packing in (5). Conversely, draw a witness set with probability $\lambda_{ST}/m$ and the empty set on the remaining mass. Each inclusion probability is at most $c_j/m$. Add missing memberships by randomized flips until every prescribed marginal holds. The event is increasing, so its probability cannot fall.\done
+
+\sub{The ingredients and the contribution}
+Hailperin treated sharp probability bounds for logical functions of events. The cardinality case of (9) is the sharp upper tail for at least $n-d$ successes, giving Rüger's formula. These are precedents for the extremal calculation. The passage from measurement laws to that event requires the local report matching and the compatible joint construction in Sections 5.1--5.2.
+
+With exact uncorrupted measurements and fixed marginals, (3) reduces to the best single channel. This agrees with de Oliveira, Ishii and Lin on correlation-robust binary decisions. Pydi and Jog relate adversarial risk to transport under specified joint laws. Guo and Kong derive a randomized trimmed rule in a symmetric expert model with a regret objective. The shared shape of the vote does not imply equality of the experiments, as Section 9 illustrates.
+
+\key{\lab{Contribution claimed here.} We derive the reduction for general pairs of failure families, local set-valued reporting, asymmetric costs and unrestricted coupling. We give an implementable test, its converse with the required clean marginals, and a common test under linked calibration uncertainty. The ingredients have separate precedents. Historical priority for this combination remains open to review.}
+\src{See \refp{mathrefs} for the mathematical references. The reduction can be large if a family has exponentially many masks. No general polynomial-time claim is made.}
+
+\pg{c152}{III \quad Human genetics}{A majority survives missing labels}{11 \quad CONJECTURE 152}
+The Icelandic study supplies an unusually clean distinction between three targets. Are traced hotspot duplications predominantly maternal? Do maternal assignments already form a majority of all recorded hotspot duplications? Is the maternal share greater inside than outside hotspots when all assignments are completed?
+
+\sub{Which events count}
+The catalogue identifies 2,785 hotspots from population genomes. Held-out variants are enriched 23.8-fold. In Icelandic families, removing 40 hotspot events also listed in the mapping database leaves 38 and gives an adjusted enrichment near 17-fold, compared with 1.12-fold for point mutations. For the parental comparison the report restores the listed events. Mixing those denominators would change the question.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\lab{Region}&\lab{Maternal}&\lab{Paternal}&\lab{Untraced}&\lab{Total}\\\midrule
+Inside $H$&41&$p$&$37-p$&78\\
+Outside $O$&107&244&389&740\\\bottomrule
+\end{tabular}
+\end{center}
+The stated 33--36 untraced calls and upper limit of four paternal calls give $1\le p\le4$. Treat assigned chromosomes as correct and every unassigned event as having a freely completable binary label. Write $x,y$ for the resulting maternal totals. Then
+\[
+ 41\le x\le78-p,\qquad107\le y\le496,\qquad
+ \Delta=x/78-y/740 .
+\]
+Every integer point is attainable by choosing the indicated number of unresolved labels. Thus $x\ge41>39$ in every completion. The reported traced comparison and this full hotspot majority both survive.
+
+\sub{How close is the majority to failure?}
+With at most $e$ wrong assignments and $d'$ entirely omitted events inside hotspots, the majority is guaranteed exactly when $2e+d'<4$. Each maternal-to-paternal correction costs two units of margin and each additional paternal event costs one. The worst allocation attains equality at the boundary. This assumes fixed regional membership and no false inclusions.
+
+The highly traced subgroup still contains 17 maternal and at most four paternal calls. That helps assess selection. It does not assign the other 389 outside events. A maternal chromosome also does not by itself date a mutation to the oocyte.
+\src{\cc{152}, Figs.\ 1--4, evidence 1--4 and limitations. The Korean comparison has no parental labels. Rogers, Maternal origin in human duplication hotspots, pp.\ 1--2.}
+
+\pg{c152b}{III \quad Human genetics}{The sign of the comparison can reverse}{11.1 \quad SHARP COMPLETIONS}
+The two corners $(41,496)$ and $(77,107)$ give the exact extremes across the disclosed $p$ values. The upper one uses $p=1$. At $p=4$ the upper endpoint falls to $80.41$ percentage points. Both signs remain possible at every $p$.
+\[
+ \boxed{-\frac{2087}{14430}\le\Delta\le\frac{24317}{28860}.}
+\]
+\begin{center}
+\begin{tikzpicture}[x=.112cm,y=1cm,font=\sffamily\small]
+\draw[line,very thick](-18,0)--(90,0);
+\foreach \x in {0,20,40,60,80}{\draw[slate](\x,.08)--(\x,-.08)node[below]{\x};}
+\draw[teal,line width=2.2pt](-14.463,.65)--(84.258,.65);
+\draw[slate,dashed](0,0)--(0,1.2);
+\foreach \x/\v in {-14.463/{-14.46},84.258/{+84.26}}{\fill[teal](\x,.65)circle(2.6pt) node[above=3pt]{$\v$};}
+\node[slate] at (36,-.75){Hotspot share minus outside share, percentage points};
+\end{tikzpicture}
+\end{center}
+The line shows the hull. The attainable values are discrete. Equal contrasts require $370(x-x')=39(y-y')$. Since $39$ and $370$ are coprime and $|x-x'|<39$, each pair has a distinct contrast. A zero contrast would require $39\mid x$, impossible here. There are $390(38-p)$ distinct values. Exactly 666 are negative for each $p$, by summing $497-\lceil740x/78\rceil$ for $41\le x\le52$. Counting possible values supplies no probabilities.
+
+\sub{A sharp limit on differential tracing}
+For a region with $m_0$ maternal and $f_0$ paternal assignments, $z$ true maternal events and $N$ total, define $r=(m_0/z)/(f_0/(N-z))$. Let $\Gamma$ be the largest of the two ratios and their reciprocals. A reversal requires $x\le\lfloor78(496)/740\rfloor=52$. Hence
+\[
+ \Gamma\ge\frac{41(78-x)}{px}\ge\frac{41}{2p}.
+\]
+At $(x,y)=(52,494)$ the outside reciprocal is $244(494)/(107(246))<41/8$. The bound is attained for every $p$. Uniformly over $p$, the sign is positive if $\Gamma<5.125$ and can reverse at equality. This measures realised tracing fractions, without assuming independent tracing.
+\src{Rogers, Maternal origin, Proposition 1 and Theorem 2. Figure 1 shows extremes under unrestricted completion. Gene-length and transcription controls in \cc{152} concern mechanism rather than the missing labels.}
+
+\pg{c152c}{III \quad Human genetics}{One bit can require 425 checks}{11.2 \quad INFORMATION AND ACCESS}
+A recorder that already knows all labels can send the sign in one bit. It needs 14 fixed-length bits to send the exact contrast for a known $p$, since $2^{13}<390(38-p)<2^{14}$. A scientist who can query only individual event labels faces a different cost.
+
+\sub{Proposition 2 \quad An optimal adaptive audit}
+With exact individual queries, no abstention and no errors, the minimum worst-case number of checks for the sign of $\Delta$ is $426-p$, ranging from 422 to 425.
+
+\pf Let $h$ count maternal labels among the untraced inside events and $q$ count paternal labels among the untraced outside events. The decision is
+\[
+              \Delta>0\quad\Longleftrightarrow\quad 370h+39q>4174 .
+\]
+At $h=0$, moving $q$ from 107 to 108 changes the answer. Thus there are two completions differing only on a lightest remaining bit with opposite decisions.
+
+Maintain such a pair. When another bit is requested, answer its common value. If the pivotal bit is requested and another remains, pick a lightest other bit of weight at least as large. Answer with that other bit's common value. If it is zero, keep the losing completion and raise the other bit to win. If it is one, keep the winning completion and lower the other bit to lose. In both cases the new pair differs only on a lightest remaining bit. Every label can therefore be forced. Reading them all suffices.\done
+
+\sub{The same reported law with opposite underlying associations}
+Fix the distribution of region, recorded covariates, tracing status and visible label to the empirical distribution. At fixed $p=4$ give untraced inside events paternal labels. Give all untraced outside events maternal labels in one model and paternal labels in another. The two full contrasts have opposite signs at $(41,496)$ and $(41,107)$. Both induce the same distribution of every visible field at every independent sample size. An association defined entirely on those fields cannot reverse.
+
+This extension requires that covariates and pedigree restrictions do not determine missing labels. The finite-table proof needs no independent sample assumption. A two-check rule allowed to abstain can have a small false certification probability while failing to resolve many positive cases.
+\src{\cc{152}, Fig.\ 4. Rogers, Maternal origin, Theorem 4, gives a two-check rule with maximum false certification probability about 0.02228 under its stated power constraint. It solves a different decision problem.}
+
+\pg{budgets}{III \quad Human genetics}{What does the audit budget buy?}{11.3 \quad CHOOSING THE DECISION STANDARD}
+Fix $p=4$. The 33 inside and 389 outside labels permit several decision standards. Let $h$ count maternal origins among the 33 and $q$ paternal origins among the 389. The all-event contrast is
+\[
+  \Delta=\frac{370h+39q-4174}{28860}.
+\]
+\sub{A fixed budget with controlled error}
+Test $\Delta\le0$ against $\Delta\ge0.10$. Independently sample each list uniformly without replacement. Require at most 5\% probability of rejecting under every null completion. Maximise the smallest rejection probability over the alternatives. Allow randomised tests monotone in both favourable counts. Each split has its own optimised rule.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Allocation & Inside & Outside & Minimum power\\\midrule
+Proportional & 3 & 33 & 20.86\%\\
+Equal & 18 & 18 & 54.34\%\\
+Optimal fixed split & 13 & 23 & \textbf{58.44\%}\\\bottomrule
+\end{tabular}
+\end{center}
+The improvement over equal allocation is 4.11 percentage points using unrounded values. This is a gain in the worst case. Some tables favour another split. The sampling law is known here. With zero false positives, any positive minimum power requires 120 checks under a fixed split, or 108 with a random split (Supplement B.2). Neither threshold guarantees useful power.
+
+\sub{Certainty with and without a gap}
+For the same separated hypotheses, checking all 33 inside and 315 outside leaves 74 outside labels. Their total possible effect is exactly $74/740=0.10$. Ambiguity would require a completion at $\Delta=0$, excluded by the integer counts. A matching adversarial argument proves that 348 checks are necessary even with adaptive choice. Requiring every positive difference to be detected restores the full cost of 422 in Proposition 2.
+
+\key{\lab{Two measures of tracing bias.} Section 11.1 compares tracing fractions. Its threshold is 5.125. Comparing tracing odds gives a sharp threshold of 32.03125. These measures answer different sensitivity questions.}
+\src{Supplement A and B give the odds calculation, exact allocation certificates, alternative list sizes and worst-case proof. No parental labels were newly measured.}
+
+\pg{c233}{III \quad Neuroscience}{What a phase slope measures}{12 \quad CONJECTURE 233}
+The revised sleep study compares EEG-based predictions with gradient-echo MRI phase. It includes 52 hours of N2 and N3 sleep in 15 people, at 3 T and echo time 36 ms. The two fitted source models produce different dimensionless slopes.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\lab{Source model}&\lab{First ten}&\lab{Added five}&\lab{All 15 (SE)}\\\midrule
+Frontal&0.67&0.55&0.65 (0.11)\\
+Detailed&1.29&1.59&1.37 (0.11)\\\bottomrule
+\end{tabular}
+\end{center}
+A separate reanalysis gave 0.59 overall and 0.64 in the additional sleepers. Swapping waves while matching heartbeat and breathing gave $0.01\pm0.02$ in that analysis. The report describes six failed frontal controls, sensitivity to model choice and substantial residual uncertainty about flow. Subtracting the reported upper flow estimate left 61\%, 41\% and 0\% for three fits under the stated assumptions. These checks constrain specific alternatives.
+
+\sub{What extra information is in the residual?}
+For a single subject stack the predictions $p$ and phase $y$. Let $W$ denote fixed positive semidefinite weights after removing planar effects. Assume $p^\top Wp>0$. Write $\|x\|_W^2=x^\top Wx$. If $y=\theta p+u$, then
+\[
+ b=\frac{p^\top Wy}{p^\top Wp}=\theta+\frac{p^\top Wu}{p^\top Wp}.
+\]
+For a calibrated bound $\|u\|_W\le B$ the slope alone permits radius $B/\|p\|_W$ about $b$, attained by parallel residuals. Retaining $y$ gives exactly
+\[
+ |\theta-b|\le\frac{\sqrt{B^2-\|y-bp\|_W^2}}{\|p\|_W}
+\]
+by orthogonality. A negative radicand rejects the assumed model. This calculation cannot be applied directly to two group slopes with different predictors, fitted weights and random-effects averaging. A reported standard error does not supply $B$.
+\src{\cc{233}, revised change log, Figs.\ 1--3 and 7--11, reproduction appendix steps 12--13. OpenNeuro ds005127 v2.0.3. Rogers, What can sleep MRI phase identify?, p.\ 2. The report itself separates slope recovery from causal inference.}
+
+\pg{c233b}{III \quad Neuroscience}{What two reversals remove}{12.1 \quad A PROPOSED MEASUREMENT}
+The catalogue suggests multiple echoes, reversing phase encoding and scanning in an opposite magnet. It acknowledges that some alternatives survive the first two changes and that an EEG artefact may reverse with the magnet. We ask exactly what these symmetries can decide in an additive response model.
+
+\sub{A four-reading contrast}
+Let $m,g\in\{-1,1\}$ denote magnet and encoding signs. For a common spatial contrast and matched event amplitude assume unwrapped phase responses
+\begin{equation}
+ y_{mg}(t)=m\theta t+u(t)+g v_m(t)+m w(t)+\eta_{mg}(t),
+ \qquad |\eta_{mg}(t)|\le e .
+\end{equation}
+Here $\theta$ is the target projected phase rate, $u$ is even in both signs, $g v_m$ is encoding-odd and $w$ has the target parity. At each setting consider
+\[
+ z(t)=\tfrac14\sum_{m,g} m y_{mg}(t)
+      =\theta t+w(t)+\epsilon(t),\qquad|\epsilon(t)|\le e.
+\]
+With $u,v_+,v_-$ unrestricted per setting this reduction is exact. Given an admissible signed residual, set $\eta_{mg}=m\epsilon$. The array $y_{mg}-m(\theta t+w)-\eta_{mg}$ has zero coefficient on $m$ and lies in the span of $1,g,mg$. The three free terms realize it. Repeated times have separate setting indices for $u,v_m$. Shared offsets require additional constraints.
+
+\sub{A rival surviving all echo times}
+Replace $(\theta,w)$ by $(\theta-h,w+ht)$. Every predicted reading is unchanged. For example, $(a,0)$ and $(0,at)$ agree under a common error process. All control variables whose joint law is held fixed and all subsequent functions of the observed array also agree. Even infinitely precise readings cannot separate the rates in the unrestricted response model.
+
+\key{\lab{Physical boundary.} The construction permits a nuisance phase with exactly the requisite EEG dependence, spatial projection and parity. It does not demonstrate that flow or another specific mechanism can realize that phase in a human head. The empirical burden is to bound that component, including scanner differences, or to measure a channel with different dependence.}
+\src{\cc{233}, potential follow-ups 1--3. The four-reading contrast extends the two-polarity model in Rogers, What can sleep MRI phase identify?, pp.\ 3--5. Polarity signs and units must be matched before the contrast is formed.}
+
+\pg{c233c}{III \quad Neuroscience}{Sharp calibration and echo placement}{12.2 \quad A CONTINUOUS ANALOGUE OF THE COVER}
+At sorted echo times $t_1,\ldots,t_n$ allow $k<n$ whole settings to fail. Assume $w$ is $L$-Lipschitz with a free intercept, and $e>0$. A proposed $\theta$ fits exactly when there is a subset $G$ of $n-k$ settings on which
+\[
+ |z_i-z_j-\theta(t_i-t_j)|\le L|t_i-t_j|+2e\qquad(i,j\in G).
+\]
+Necessity follows by subtraction. For sufficiency use $w(t)=\max_{j\in G}\{z_j-\theta t_j-e-L|t-t_j|\}$. Each term is Lipschitz, and at every retained time the stated inequalities put the maximum within the required band.
+
+\sub{Proposition 3 \quad Minimax radius}
+Put $\ell=n-2k$ and $D=\min_i(t_{i+\ell-1}-t_i)$ for $\ell\ge2$, taking $D=0$ otherwise. The sharp worst absolute error is
+\[
+                      R^*=L+2e/D ,
+\]
+interpreted as infinity at zero span. Two feasible explanations share at least $\ell$ settings. At their extreme shared times the two rates differ by at most $2L+4e/D$. The midpoint of the extreme feasible rates suffices.
+
+For equality, take a shortest block with midpoint $c$. On it, rates $\pm R^*$ with nuisances $\mp Lt\mp 2ec/D$ give responses within $e$ of zero. Record zero there. Split the other $2k$ positions evenly and record one history on each half. Each history declares the other half bad. At zero shared span arbitrary rates can be cancelled by offsets, or the good sets can be disjoint if $\ell\le0$.\done
+
+\sub{Optimal design in a window of width $T$}
+For $\ell\ge2$ write $r=\ell-1$ and $q=\lfloor(n-1)/r\rfloor$. The $q$ jumps of $r$ indices from the first have total span at most $T$, so $D\le T/q$. Settings $t_i=t_1+(T/q)\lfloor(i-1)/r\rfloor$ attain equality if repeats are allowed. Separating zero from rates at least $A$ requires exactly $A>2R^*$, by translation of the attaining pair. For $n=5,k=1$ the schedule uses offsets $0,0,T/2,T/2,T$.
+\src{Rogers, What can sleep MRI phase identify?, Theorems 1--3, applied after (10). The relative timing assumption and the budgets are prospective. No fitted value of $L$ or $e$ is claimed for the published data.}
+
+\pg{c22}{III \quad Molecular biology}{Which receptors are being counted?}{13 \quad CONJECTURE 22}
+Sharks have a large family of genes resembling GPR139. A transcript, a genomic locus, a neuron and a functional receptor are four different counting units. Fix a species. Count one functional type per distinct locus whose product participates in olfactory detection under a specified criterion. Even a perfect measurement of a different unit needs a bridge to this target.
+
+\sub{The evidence extends beyond abundance}
+The catalogue reports 1,270 intact genes in zebra shark and surveys 36 species using a less restrictive exon definition. Among eight nose-containing samples in four species, the GPR139-like family supplied 92--98\% of its transcripts combined with those of four classical families. Spliced reads gave similar results. Two blinded Greenland shark noses yielded about 97\%. Tissue enrichment, correlation with TRPC2 and conserved promoter motifs support an olfactory interpretation.
+
+The report also notes expression outside the nose, possible supporting-cell proportionality, limited success on cell-type predictions and sensitivity to the denominator. Including two MS4A-like candidates reduced the share below half in three of six species. The technical report conditions a major-family inference on localization and response to odorants.
+
+\sub{Use the gene panel from the correct organism}
+The epaulette shark panel in the technical report has the following counts. Its RNA panel uses three other species.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\lab{OR}&\lab{TAAR}&\lab{V1R}&\lab{V2R}&\lab{GPR139-like}\\\midrule
+7&4&4&37&3,704\\\bottomrule
+\end{tabular}
+\end{center}
+Grant the family assignments, promoter features and even neuronal localization. Suppose the four classical families supply 52 functional rivals. Keep all recorded proxies fixed. A model with 52 responsive GPR139-like loci ties, while a model with 53 wins. The sole difference can be one unassayed functional label. This completion assumes there is no imposed deterministic decoder from the recorded proxies to physiological response.
+
+The example does not construct two organisms with identical complete genomes and different chemistry. A calibrated structure-to-function map, if available, could constrain the missing labels before any further functional check.
+\src{\cc{22}, Figs.\ 1--4, methods and limitations. \tech, Fig.\ 5d and caption on printed p.\ 17, text on pp.\ 14--15, methods p.\ 39 and Supplementary Fig.\ 10a,b. The panel total of 52 is a gene count.}
+
+\pg{c22b}{III \quad Molecular biology}{A positive test and a majority certificate}{13.1 \quad TWO DIFFERENT EVIDENCE STANDARDS}
+Suppose there can be at most $C=52+u$ active rival loci, where $u$ allows additional families, and let $N=3,704$. Suppose $0\le C<N$. A certificate must be valid in every assignment of the unassayed labels. A statistical test instead bounds the chance of a misleading conclusion under a specified sampling protocol.
+
+\sub{Exact certificates}
+Assume every candidate assignment can coexist with each allowed rival count, including its extremes. With perfect labels, $C+1$ verified distinct positives suffice for a guaranteed majority. Fewer allow every unchecked candidate to be inactive and all $C$ rivals active. If exactly $C$ competitors are active, $N-C$ negatives exclude a strict majority. For $u=0$ the two thresholds are 53 positives and 3,652 negatives. With a known attainable minimum of $L$ active rivals, the negative threshold is $N-L$, including $N$ when $L=0$.
+
+In the fixed-$C$ model a procedure that must always decide can require all $N$ labels. Give $C$ positives and $N-C-1$ negatives in the first $N-1$ queries, in any order. The final answer depends on the last label. This works even if the queried locus is chosen adaptively.
+
+\sub{A prespecified random check}
+Under the null of at most 52 responsive candidates, the largest probability of $r$ positives in $r$ uniform draws without replacement is
+\[
+             \frac{\binom{52}{r}}{\binom{3704}{r}} .
+\]
+This follows by counting subsets and is attained at exactly 52. With one perfect draw the probability is $52/3704=1.404\%$. A single positive can therefore reject this null at level 5\%, yet both majority answers remain feasible. Power at 53 positives is only $53/3704$.
+
+If the false positive probability at each inactive locus is at most $f$, the exact worst one-draw probability becomes $(52+3652f)/3704$, attained with perfect sensitivity and error $f$ at all inactive loci. The 5\% guarantee survives iff $f\le333/9130$.
+
+\key{\lab{Decision boundary.} The calculation requires a uniformly sampled locus from the declared panel. Choosing a highly expressed or otherwise promising locus changes the null probability. No such functional audit is asserted in the report.}
+\src{A closed five-family panel is a sensitivity model for \cc{22}. Its functional denominator must be checked species by species. Showing a family is large or important is compatible with either side of the majority boundary.}
+
+\pg{c273}{III \quad Evolutionary biology}{Recurrence, selection and timing}{14 \quad CONJECTURE 273}
+The catalogue separates discovery in placental mammals from a follow-up in new genomes. The original statistic included TMEM274 in addition to five core hair-cell genes. The later analysis changed both the threshold and the counting unit.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+\lab{Panel}&\lab{Numerator and denominator}&\lab{Result}\\\midrule
+447 placentals&Loss events in lineages lacking at least four of six, relative to all loss events&72/104\\[3pt]
+Long-read follow-up&Newly affected lineages missing at least three of the five core genes&4/13\\\bottomrule
+\end{tabularx}
+\end{center}
+The discovery rule also required co-loss in at least half the species sharing the loss. The optimized discovery control reached 92\%, above the original 69\%. Among 109 follow-up genomes, 84 fell outside previously affected clades. The four hits included porcupines, quolls and two distant bats. Matched comparisons gave 0.7 expected with $P=.009$ and about one with $P=.03$. Read validation of 476 of 520 inactivating mutations, weaker evidence outside placentals, shared expression in mouse hair cells and stepwise losses all matter. The report's co-loss language permits sequential change.
+
+\sub{A sharp sensitivity test for the expected count}
+Suppose only that an integer hit count $0\le K\le13$ satisfies $\ex K=.7$ and $\ex[K(K-1)]\le v$, with $v\ge0$. The exact largest possible tail is
+\[
+       \sup\pr(K\ge4)=\min\{.175,v/12\}.
+\]
+Indeed on the tail, $K\ge4$ and $K(K-1)\ge12$. For the stated minimum $t$ put probabilities $t,.7-4t,.3+3t$ on $4,1,0$ respectively. These are nonnegative, sum to one and attain both the requisite mean and tail. A uniform choice of $K$ hit positions realizes them among 13 units.
+
+A 5\% worst-case guarantee from this moment class therefore requires and suffices that $v\le.60$. That is a statement about what a mean and a dependence bound can buy. It leaves intact the reported comparison based on its richer reference distribution.
+\src{\cc{273}, Figs.\ 1--3, evidence 1--4. Rogers, What can four lineages tell us about five inner-ear genes?, distinguishes the discovery and validation statistics. The moment calculation here is a separate sensitivity analysis.}
+
+\pg{c273b}{III \quad Evolutionary biology}{Two clocks with identical node laws}{14.1 \quad AN EXACT DISTRIBUTIONAL COUNTEREXAMPLE}
+Fix any finite rooted tree with positive edge lengths and at least one edge. Start with five genes present. Inherit all losses irreversibly. On each edge of length $t$, draw $N\sim\mathrm{Poisson}(\lambda t)$ independently, with $\lambda>0$ and $0<q<1$.
+
+\by{Clock A.} Give the $N$ events independent uniform times along the edge. At each event mark every present gene independently with probability $q$. Lose all marked genes simultaneously. On an edge leaving the root the event $N=1$ with at least three marks has positive probability.
+
+\by{Clock B.} Use the count solely to set a constant edge hazard $h=-N\log(1-q)/t$. Give each present gene an independent exponential lifetime at that rate. Use infinite lifetimes at zero. Simultaneous finite losses have probability zero.
+
+\sub{Proof of equality}
+Conditional on $N=n$, each initially present gene survives in both models with probability $(1-q)^n$. Survival indicators are independent given $n$ in each model, since mark sequences in A are independent across genes. Conditional transition kernels agree for every parent mask. Multiplying the kernels down the tree gives exactly the same joint law at \emph{all} nodes. Any common observation or selection kernel based on those masks preserves equality.\done
+
+\sub{An observation that changes the experiment}
+For two initially present genes, the probabilities of joint survival at fraction $u$ of an edge, $0<u<1$, are
+\[
+ p_A=e^{-\lambda tu[1-(1-q)^2]},\qquad
+ p_B=e^{-\lambda t[1-(1-q)^{2u}]}.
+\]
+Use Poisson thinning in A and the Poisson generating function in B. Strict concavity of $1-(1-q)^{2u}$ gives $p_B<p_A$. At $\lambda t=1$, $u=q=1/2$, the difference is about $.08076$. The edge exposure in B must be held fixed on subdivision.
+
+Timing is a stronger target than recurrent loss in the same lineages. Dated lesions, intermediate states or sequence information with a mechanism-specific law may separate these clocks. The node-law proof does not establish equality for such records.
+\src{Rogers, What can four lineages tell us about five inner-ear genes?, Theorem 2. See Mai and Scherer for related shared-exposure constructions. Section 21 applies the testing theorem to the interior observation.}
+
+\pg{c290}{III \quad Cancer genetics}{How many founding tumours are forced?}{15 \quad CONJECTURE 290}
+Four groups of samples labelled MC38 appear sharply different. The catalogue assigns 54, 46, 4 and 2 studies to groups $A,B,C,D$ among 126 studies. Twenty remain unassigned. Outside \textit{Kras} and \textit{Trp53}, 665 markers appear private and just one is shared. It may be an RNA edit in \textit{Rpa1}. Sharing required a call in at least half the assessable runs of another group. Eleven of 13 discovery studies overlap the survey.
+
+\sub{The other evidence has force}
+The report checks sharing outside discovery, drivers, substitution spectra and strand bias. It describes C-to-A fractions of 46--57\% in A--C and a C-to-T-rich fourth group, colon-expression differences and phenotypic studies. Two sarcoma-labelled lines share 391 mutations with C. These observations can make some genealogies more plausible. They give no deterministic lower limit on founding markers surviving selection. The report explicitly allows shared mutations to have been filtered away.
+
+\sub{A threshold from the inherited panel}
+A and B differ at 100 of 7,442 putative inherited sites. Two A stocks differ at zero of 12,221. Suppose a common founder requires the same ancestral binary string on the A--B panel and the observed strings may disagree with it in at most $b_A,b_B$ positions. Then a shared string exists exactly when
+\[
+                            b_A+b_B\ge100 .
+\]
+Necessity follows by the triangle inequality. Divide the 100 disagreements between the two correction budgets to attain sufficiency. A combined budget of 99 excludes this pair. Concordance between two A stocks supplies no universal ceiling for B.
+
+\sub{A witness that keeps more than the totals}
+Condition on one representative per group. Even enforcing the A--B exclusion, partitions $AC\mid BD$ and $A\mid B\mid C\mid D$ can preserve an entire chosen marker incidence table if every required founder marker may disappear and observed slots may be branch or background events. The first hides all required markers. The second requires none. Keep the A--B inherited difference in both. This construction allows unlimited background calls. It does not reproduce mutation spectra under a specified cancer evolution model.
+\src{\cc{290}, Figs.\ 1--5 and limitations, especially the filtering caveat. Rogers, How many tumour origins do the MC38 records require?, pp.\ 1--5. Independent MC38 stock comparisons use different variant denominators.}
+
+\pg{c290b}{III \quad Cancer genetics}{An ancestry bound that retains marker identity}{15.1 \quad A SHARP FILTERING THRESHOLD}
+Suppose the exact nonempty group support of every observed marker is retained. Let $n_U$ count markers seen in precisely $U\subseteq\{A,B,C,D\}$. Each nonsingleton founder block $B$ of a partition $\pi$ requires $m_B$ distinct founding markers. They cannot appear outside $B$. Each detectable founding marker missing from member $i$ consumes one of $e_i$ misses. An entirely hidden marker costs one unit of a separate global allowance $F$. Unused slots may be background.
+
+\sub{Proposition 4 \quad Exact minimum hidden count}
+Define the following finite integer optimum for every nonsingleton $B$,
+\[
+ h_B=\max\left\{\sum_{\varnothing\ne U\subseteq B} z_U:
+  \ 0\le z_U\le n_U,\ z_U\in\mathbb Z,\ 
+  \sum_{\substack{\varnothing\ne U\subseteq B\\i\notin U}}z_U\le e_i
+  \quad(i\in B)\right\}.
+\]
+Then the least hiding budget for $\pi$ is
+\[
+                  F_*(\pi)=\sum_{B\in\pi:\,|B|\ge2}\pos{m_B-h_B}.
+\]
+\pf The selected visible markers of a block give a feasible integer solution. All remaining required markers must be hidden. For sufficiency trim each maximizing allocation to at most $m_B$, reducing any overage. Distinct blocks use disjoint families of nonempty supports. Realize these allocations simultaneously, hide all deficits and fill unused slots with background events.\done
+
+If exclusions are pairwise and singletons unrestricted, four distinct represented origins are forced iff $m_B>F+h_B$ for \emph{every} allowed nonsingleton $B$. Otherwise that single block and the remaining singletons give a counterexample.
+
+\sub{Why pair-only screening can fail}
+Let the only available slot have exact support $ABC$ and take $m_B=1$, $F=e_i=0$. No two-member block can use this support. The block $ABC$ can. A rule valid for totals alone can fail when applied unchanged to an incidence table. Keeping identity also permits a suspected background marker to be removed from consideration explicitly.
+\src{This extends the totals model of Rogers, MC38, Theorem 3. The displayed one-slot example is synthetic. Applying the formula to \cc{290} requires the supports, allowed blocks and calibrated marker-loss budgets.}
+
+\pg{c125}{III \quad Molecular ecology}{Seasonal change without a tracked lineage}{16 \quad CONJECTURE 125}
+A marine ciliate exhibits two waves of seasonal sequence change. In 644 seawater sequencing runs, including duplicate deposits, the analysis tracks 278 nonsynonymous sites. At early-changing sites in Cape Cod Bay, the warm base rose from at most 21\% in February--May to 93--94\% in June. Late sites changed later. The order recurred in further data. Both DNA and mRNA changed.
+
+\sub{Which rival models have already been challenged?}
+Ordinary allele turnover can predict strong linkage to nearby synonymous variants. In one mRNA set the median $D'$ for late-changing sites was 0.21 against 1.0 among synonymous variants. Two open Pacific samples showed linkage. A stronger physical observation was that 80 of 86 relevant internal eliminated sequences carried both bases in flanking repeats on spanning reads. The warm arm was shorter in 68 of those 80. The analysis found none of the corresponding structures at 163 control sites.
+
+Single-cell evidence from a second ciliate, \textit{Diophrys}, showed both bases at 164 of 208 sites in a single germline record. Tara Oceans provided a comparative association with temperature, with latitude, oxygen and lineage ambiguity. These are positive constraints. The report explicitly allows alternating strains and records no direct observation of switching in a focal clone.
+
+\sub{A counterexample preserving within-sample linkage}
+Let $\mu_t(a,z)$ be the population distribution at season $t$ of an immutable lineage marker stratum $a$ and a complete somatic profile $z$. Include germline storage in $a$ and within-molecule linkage in the profile. Specify a common conditional observation rule for each snapshot, including its DNA and RNA sampling. Keep the environmental design and other-species observations common.
+
+In one history sample fresh, internally stable lineages each season with distribution $\mu_t$. In another couple persistent lineages between seasons, retaining $a$ and allowing $z$ to change. With unlinked, conditionally independent snapshot samples, both induce the same sequence of observation laws whenever the proposed coupling exists. Strains within one marker stratum need not be genetically identical. A persistent lineage here can span developmental generations.
+\src{\cc{125}, Fig.\ 1, evidence 1--4, especially linkage, stored alternatives and the limitations of cross-species evidence. Lineage tags connecting seasons or a specified demographic model would add information absent from this construction.}
+
+\pg{c125b}{III \quad Molecular ecology}{Exactly how much persistence forces change?}{16.1 \quad A MULTISEASON BOUND}
+Fix finitely many seasons and discrete profiles. Require mass $\rho$ of the population to be linked across \emph{all} seasons with the same stratum $a$ and equal weight at each time. The remaining mass may turn over freely. Define
+\[
+  A=\sum_a\min_t\sum_z\mu_t(a,z),\qquad
+  C=\sum_{a,z}\min_t\mu_t(a,z).
+\]
+\sub{Proposition 5 \quad Sharp minimum changing mass}
+A linked mass $\rho\in[0,1]$ is feasible exactly when $\rho\le A$. The least mass of linked lineages changing profile at least once is
+\[
+                              (\rho-C)_+ .
+\]
+\pf In each stratum the persistent mass cannot exceed its smallest seasonal total. A constant profile cannot exceed the corresponding smallest atom. Conversely, first link common identical atoms up to $\min(\rho,C)$. If $\rho>C$, remove all those atoms. Within each stratum the remaining common capacity is its smallest total less the mass removed, summing to $A-C$. Allocate $\rho-C$ within these capacities. At each time take a residual submeasure of that size in the stratum. Couple the normalized submeasures by their product and rescale. No profile has positive residual mass in every season. Thus every such linked path changes. Allow the residual population to turn over.\done
+
+\sub{Reading the seasonal percentages cautiously}
+For one binary feature in a single stratum with equal-weight frequencies $.21$ and $.93$, $C=.28$. Full persistence forces $.72$ of the population to change. At $\rho=.40$ the guaranteed mass is $.12$. At $\rho=.28$ it vanishes. These are conditional illustrations because read frequencies need not equal lineage frequencies.
+
+Suppose observed warm-to-cold odds equal population odds multiplied by a season-specific factor in $[1/\kappa,\kappa]$. A common population frequency is possible exactly when the two odds intervals intersect. For these numbers the first possible equality occurs at
+\[
+      \kappa_*=\sqrt{(.93/.07)/(.21/.79)}\simeq7.070 .
+\]
+Small capture distortions can leave a strong population shift while leaving the lineage interpretation unresolved.
+\src{The two-time, one-stratum case is the common-mass identity. The stratum restriction and prescribed linked mass distinguish this calculation from a comparison of independent seasonal samples.}
+
+\pg{c75}{III \quad Chromosome biology}{From linkage to physical order}{17 \quad CONJECTURE 75}
+The evidence for a distinct haploid order in \textit{Trichoplax} goes substantially beyond marginal junction counts. The proposed order $ACB'D'$ replaces $ABCD$ on one chromosome, with primes indicating inversions. A second chromosome has a proposed 8.5 Mb inversion.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\lab{Hawaii clone}&\lab{Recombinants}&\lab{Rate}&\lab{Controls}\\\midrule
+Proposed junctions&40/950&4.2\%&4--9\%\\
+Body junctions&222/879&25.3\%&5--11\%\\\bottomrule
+\end{tabularx}
+\end{center}
+The units are marker-pair-by-cell opportunities. Identical crossover patterns were counted once, leaving 300 patterns. The proposed order ranked first of 192 in a second clone despite higher recombination. A separate \textit{T. adhaerens} ranking was inconclusive. The authors consider selective death following free recombination.
+
+\sub{Physical evidence deserves separate treatment}
+Whole-animal DNA supports the reference at full depth. A 33-molecule chain pooled across four clones links A and C through 7 kb of sequence. Two links have single-molecule support. RNA molecules enter the proposed germ-only sequence, yet no single RNA molecule crossed a proposed junction. In a separate Micro-C analysis, the predicted partners ranked first among more than 2,200 alternatives at six ends. Seven of 46 control regions matched or exceeded the weakest predicted signal. A comparative co-inheritance test gave $P=.06$ with the prespecified score and $.00002$ with an exploratory one.
+
+\sub{The elementary phase ambiguity and its limit}
+Take two chromosomes and code each alternative order by a bit. Equal mixtures of $00,11$ and of $01,10$ give the same one-chromosome frequencies. The fraction carrying both alternatives is $1/2$ versus zero. This demonstrates what marginalization can lose. It does not explain the haploid map, molecule chain or contacts. The next calculation therefore keeps the entire distribution of survivor genotypes.
+\src{\cc{75}, Figs.\ 1--4, evidence 1--4 and prespecified versus exploratory comparative controls. The related phasing problem in Rogers, Do short chromosome fragments imply short insertions?, concerns a different organism and different entry.}
+
+\pg{c75b}{III \quad Chromosome biology}{How much selective loss would be needed?}{17.1 \quad FULL SURVIVOR DISTRIBUTIONS}
+Fix a candidate order with preselection genotype distribution $p$ on a finite alphabet. Let $q$ be a desired distribution among survivors. A genotype-specific survival probability $s_g\in[0,1]$ gives overall survival $\alpha=\sum_g p_gs_g>0$ and survivor mass $p_gs_g/\alpha$.
+\[
+ \boxed{\quad q\text{ is attainable at }\alpha
+          \quad\Longleftrightarrow\quad
+          \alpha\le\alpha_*:=\min_{q_g>0}p_g/q_g .\quad}
+\]
+Indeed $\alpha q_g\le p_g$ is necessary and $s_g=\alpha q_g/p_g$ on positive $p_g$ suffices, taking zero elsewhere. The same survivor sampling law followed by a common read and deduplication rule preserves the full linkage experiment.
+
+\sub{Proposition 6 \quad Exact separation above the threshold}
+With a known positive survival floor $\alpha_0\le1$, the smallest total variation distance from $q$ to any rival survivor law is
+\begin{equation}
+        \delta_*=\sum_g(q_g-p_g/\alpha_0)_+ .
+\end{equation}
+\pf Feasible laws are exactly the probabilities $r_g\le p_g/\alpha_0$. The displayed deficits are unavoidable. Clip $q$ to the caps, then redistribute the removed mass into slack coordinates. Capacity suffices since the caps sum to $1/\alpha_0\ge1$. This attains the claimed distance.\done
+
+For a single fair binary preselection contrast and $q_{\rm rec}=40/950$, the threshold is $95/182\simeq.5220$. At an illustrative survival floor of $.80$, the gap is $91/95-5/8=253/760$. This use of the displayed ratio as a probability is hypothetical. The pooled, deduplicated opportunities are not a survival sample.
+
+\sub{When only moments are available}
+For reported $\ex_q f=b_0$, the largest survival mass is the linear programme $\max\sum_g z_g$ subject to $0\le z_g\le p_g$ and $\sum_g z_g(f_g-b_0)=0$. Any positive solution normalizes to a survivor law. The survival calculation alone makes no prediction about separately obtained physical contacts.
+\src{The threshold is the maximal mixture proportion identity in Scott, Proposition 2. Equation (11) gives the residual separation used in the design calculation on \refp{designcases}. A biological application requires justified preselection probabilities.}
+
+\pg{c60}{III \quad Genome biology}{Molecules, nuclei and cells}{18 \quad CONJECTURE 60}
+In \textit{Adineta vaga}, roughly 1,350--1,650 sites are reported in two forms. About 98\% of junctions near segment ends are exact in the cited short-read comparison. Rare middle segments occur in 97\% of reads when both neighbours are present and 1.5\% when both are absent. A second culture shows related linkage. These observations contain joint information.
+
+\sub{Several controls bear directly on mechanism}
+Single-egg lines retained both forms. The lost-haplotype comparison gave 836 reads against 2,015 expected under separate inheritance, and 67 against 317 in four young lines. The report calls the main test inconclusive. Free ends and end-to-end pairs support excision, while disruption before fixation leaves preparation effects possible. In line L1, egg and whole-animal comparisons gave 23\% versus 9\% and 26\% versus 12\%. In wild bdelloids, Hi-C found 79 rare interchromosomal pairs against 11 expected. Contacts link material from nuclei and cannot be treated as isolated molecule counts.
+
+\sub{A positive result under a common sampling measure}
+Suppose each unit is a random diploid cell and site, with a copy on each haplotype. Suppose reported retention fractions for the \emph{rarest subset} are exact marginals for the same unit distribution. Write $R_1,R_2$ for the retention indicators. Then
+\[
+ \pr(R_1=1)=.056,\quad\pr(R_2=1)=.051,\qquad
+ .893\le\pr(R_1=R_2=0)\le.944 .
+\]
+Disjoint retention sets give the lower bound. Nesting the smaller inside the larger gives the upper. Intermediate values follow by mixing. No independence is assumed.
+
+These sharp bounds from two marginals favour absence from both copies under the stipulated sampling model. They do not measure absence at hundreds of sites in the same cell. The subset is not the complete list of roughly 1,450 sites. Nor can the interchromosomal counts from different specimens simply be put into a single joint distribution with these two rates.
+\src{\cc{60}, Figs.\ 1 and 3--6, evidence 1--4. The catalogue notes numerous failed mechanism predictions and distinguishes a proposed living-cell process from material recovered during preparation.}
+
+\pg{c60b}{III \quad Genome biology}{A bound that survives linked observations}{18.1 \quad UNKNOWN CONTRIBUTIONS TO A POOL}
+Grant the full law $\nu$ of a captured unit $x$, including any linked measurements made on it. Relative to the population law $\pi$, let the average contribution be $w(x)>0$ with $\sup w/\inf w\le\kappa$. Assume
+\[
+                   \nu(dx)=\frac{w(x)\pi(dx)}{\int w\,d\pi}.
+\]
+For an event $B$ of captured mass $u$ the sharp population interval is
+\[
+       \frac{u}{u+\kappa(1-u)}\le \pi(B)
+         \le\frac{\kappa u}{\kappa u+1-u}.
+\]
+\pf Use $\pi\propto\nu/w$. Population odds equal captured odds times the ratio of conditional means of $1/w$ on $B$ and its complement. The endpoints use opposite constant weights on the two sets. The degenerate cases $u=0,1$ are immediate. The \emph{entire} captured law is unchanged.\done
+
+At $u=.893$ a population majority is guaranteed precisely for $\kappa<893/107$. At $\kappa=10$ the interval is $[893/1963,8930/9037]$. This is an example of a sign reversal with fixed captured data. No tenfold bias is attributed to the study. An absolute sampling fraction or independent contribution calibration could rule it out.
+
+\sub{What would a panel of equal-weight sites imply?}
+Suppose an independent analysis establishes $\ex L\ge rM$ where $L$ is the number of sites missing both copies in a cell, on one common panel of $M$ sites. For $1\le k\le M$,
+\[
+       \pr(L\ge k)\ \ge\ \max\{0,(rM-k+1)/(M-k+1)\}.
+\]
+Split the expectation at $k$. Below it the count is at most $k-1$, above it at most $M$. A mixture at $k-1$ and $M$ attains the positive bound. Concentration at $k-1$ suffices when it vanishes. Uniformly choose sites at a given count if exchangeable sites are required. Additional linkage constraints can sharpen this moment-only result.
+
+Neither statement dates the absence. A cell-resolved developmental history and a calibrated cross-sectional prevalence answer different questions.
+\src{The contribution model assumes a single common sampling measure for the linked unit. Pooling assays with different sampling kernels without accounting for their denominators would invalidate the construction.}
+
+\pg{c266}{III \quad Evolutionary genomics}{A periodic record with two explanations}{19 \quad CONJECTURE 266}
+The catalogue reports an oscillation in the length differences of spacers between divergently transcribed genes. In 273,491 divergent net changes from 2,063 genera, differences of 11--12 bases were about 22\% more frequent than a smooth reference, while differences near one and a half turns were 18\% less frequent. A net change can combine several insertions and deletions.
+
+\sub{Which explanation is the report trying to separate?}
+The preference weakens in tandem spacers and is near zero in convergent spacers in the initial pooled analysis. In an older-change analysis the excess log amplitude for divergent over convergent spacers was .19 with a reported 95\% interval of .18--.21 in one dataset. It was .20 in two partially overlapping sets and .18 in further sister pairs. Matching and sensitivity tests address spacer pairing, annotation, repeats and composition. Class balancing and phylum-specific results show heterogeneity.
+
+Age and position provide more than repetition. The preference was stronger in some upstream comparisons. A recent-to-older ratio near .97 in two sets challenges a gradual filter, although one longer-change analysis gave .47 and the newest variants were mixed. The report expressly regards promoter-linked mutation as competitive with selection. Its descriptive periodicity claim can survive either mechanism.
+
+\sub{An exact thinning model}
+Conditional on shared exposures, let opportunities with mark $j$ arrive as independent Poisson counts with rates $\mu_j$. Given exposures and opportunity marks, each opportunity survives the initial filter independently with probability $a_j$. The retained counts have generating function
+\[
+ \prod_j\exp\{\mu_j[(1-a_j)+a_js_j-1]\}
+    =\exp\left\{\sum_j \mu_j a_j(s_j-1)\right\}.
+\]
+Thus any two factorizations of $\lambda_j=\mu_ja_j$ have identical joint retained laws. Marks can encode position, context and age class. Averaging over a common exposure distribution and applying the same subsequent measurement kernel preserves equality.
+
+The construction permits later changes, but every observed route must start after the initial filter. A known pre-filter distribution or independently dated observation before retention can break it.
+\src{\cc{266}, Figs.\ 1--4 and evidence 4. The catalogue distinguishes net changes, aligned single indels and recent variants. We use the thinning model to identify a specific ambiguity already raised there.}
+
+\pg{c266b}{III \quad Evolutionary genomics}{A sharp boundary for early retention}{19.1 \quad HOLDING THE OBSERVABLE LAW FIXED}
+Write $x(d)=\cos(2\pi d/11.2)$ at size $d$. Let $D,C$ denote divergent and convergent contexts. For any real $\delta$, set
+\[
+  a_C(d)=e^{-|\delta|},\qquad
+  a_D(d)=e^{-|\delta|+\delta x(d)},\qquad
+  \mu_g(d)=\lambda_g(d)/a_g(d),\quad g\in\{D,C\}.
+\]
+Both probabilities lie in $(0,1]$. Every choice yields the same retained process. Choosing $\delta$ and $-\delta$ reverses the contrast in early retention while leaving the observed contrast unchanged. A factor common across age strata cancels in their relative comparisons. Those comparisons can nevertheless inform events \emph{after} entry into the observable process.
+
+\sub{When can a sign be forced?}
+In one stratum suppose the retained log ratio has the exact working form
+\[
+     \log\{\lambda_D(d)/\lambda_C(d)\}=b_0(d)+\beta x(d)
+\]
+on a positive support, with $b_0$ in a specified linear background space excluding the cosine direction. The supply coefficient is $\beta-\delta$. If calibration bounds its magnitude by $B$, the sharp set for the retention coefficient is
+\[
+                         \delta\in[\beta-B,\beta+B].
+\]
+Necessity is algebra. The construction above realizes every point with the same background and retained intensities. Thus a positive retention coefficient is forced exactly when $\beta>B$. At the point estimate .19 this requires $B<.19$. If the reported interval covers the stipulated coefficient, positive sign throughout that interval requires $B<.18$. These are sensitivity thresholds. The data do not establish the bound $B$.
+
+\sub{Two important restrictions}
+A fitted logistic coefficient need not decompose additively under misspecification. The interpretation requires the stated log-ratio model at the relevant level. For a net-change analysis the opportunities are effective proposals for net changes. Equating them to a raw, single-event mutation process requires a separate generative model. A measurement of the wrong denominator cannot calibrate the missing factor.
+\src{\cc{266}, evidence 2, Fig.\ 3 and the regression method for 7--60 bp changes. This example separates a retention coefficient from a description of the oscillation. The latter is directly supported by the observed counts.}
+
+\pg{c237}{III \quad Evolutionary genomics}{When ancestral labels matter}{20 \quad CONJECTURE 237}
+A scan of 9,112 genomes found 358 with a 21--22 base periodicity. The report asks whether selection or gene conversion helps maintain the pattern. It uses both an analysis that does not require the ancestral allele and a second one that orders changes through time. A challenge to the latter need not affect the former.
+
+\sub{The controls to preserve}
+At silent sites the first comparison reported a pooled slope of .61, against .03 after shifting phase. Intergenic slopes were .60 and .04. The first 17 species were supplemented by 56 others. Within-type comparisons, mutation simulations, phase controls and shared ancestry inform interpretation.
+
+For the polarized comparison, all eight species, six of them \textit{Prevotella}, showed a positive mean frequency difference among variants changing fit most. The report uses two outgroups per species, models polarization error using monomorphic sites, projects spectra to ten genomes and bins by fit. It gives a fitted slope of 1.31 (95\% interval 1.14--1.49) under constant population size, and a pooled McDonald--Kreitman ratio of 1.37 (1.22--1.54). Codon context and recent change of mutation bias are discussed.
+
+\sub{The target of the following calculation}
+Hold the included biallelic sites and fit scores fixed. Let $p_i$ be the observed frequency of the allele that fits better, and $z_i=1$ if this allele is truly derived. For $n$ equally weighted sites define
+\[
+ K=\sum_i z_i,\qquad T=\sum_i p_i,\qquad A=\sum_i z_i p_i .
+\]
+When $0<K<n$, the difference in mean derived frequency between improving and worsening changes is
+\begin{equation}
+ D=\frac AK+\frac{T-A}{n-K}-1 .
+\end{equation}
+For a worsening change the derived frequency is $1-p_i$, giving the second term and the subtraction. This unweighted contrast parallels Fig.\ 4a. The fitted coefficient and the fixation comparison are different targets requiring their own sensitivity analyses.
+\src{\cc{237}, Figs.\ 1--4 and evidence 1--3, especially the frequency-spectrum methods. The key question is how calibration at monomorphic sites constrains errors conditional on frequency and fit among selected polymorphisms.}
+
+\pg{c237b}{III \quad Evolutionary genomics}{The same error rate can give opposite signs}{20.1 \quad A SHARP ORIENTATION AUDIT}
+Let $+$ contain the reported improving sites and $-$ the others. If exactly $r$ labels leave $+$ and $s$ enter it, $K=K_0-r+s$. The smallest $A$ is obtained by removing the $r$ largest frequencies from $+$ and adding the $s$ smallest from $-$. Reverse the choices for the largest $A$.
+
+\pf Any violation of the ordering can be exchanged to improve the objective while retaining the two counts. At fixed $K$, the slope of (12) in $A$ is $(n-2K)/[K(n-K)]$. Use the smaller $A$ to minimize $D$ when $K<n/2$ and the larger when $K>n/2$. When $K=n/2$, the label placement drops out completely. Taking extrema over all feasible $r+s\le e$ gives exact endpoints for an error budget $e$. If either class can empty, report the undefined outcome separately.\done
+
+\sub{A constructed 100-site table}
+All frequencies lie on a grid of tenths. The reported classes contain
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\lab{Class}&$.2$&$.3$&$.4$&$.7$&$.8$&\lab{Total}\\\midrule
+Improving&1&57&2&0&0&60\\
+Worsening&0&0&0&39&1&40\\\bottomrule
+\end{tabular}
+\end{center}
+The reported $D$ is $5/1200$. In each candidate truth, exactly one site in each reported class has the wrong label. Swapping the labels at $(.4,.7)$ gives $2/1200$. Swapping at $(.2,.8)$ gives $-1/1200$. Both truths leave the observed sites, the folded data, the two directional error counts and a separate monomorphic calibration record unchanged.
+
+The error allocation is allowed to depend on frequency. A known invertible conditional misclassification matrix with verified transport to these sites could identify a population contrast. With the full oriented site table the exact tipping budget is the first $e$ admitting $D\le0$. The displayed signs across eight species are insufficient to compute it.
+
+\key{\lab{Scope.} This is a counterexample to calibration by counts alone. It does not show that the empirical sign, fitted selection slope or fixation result reverses.}
+\src{The observed association cannot change under an identical observed law. The sign changing here belongs to the latent, correctly oriented table. Frequency-dependent allocations and equal site weights are explicit assumptions.}
+
+\pg{neutral}{III \quad Evolutionary genomics}{Does stationarity force a zero slope?}{20.2 \quad A COUNTEREXAMPLE AND A TEST}
+The majority comparison in \cc{237} does not require an ancestral call. Its discussion assigns zero slope to stationary mutation bias. The same report gives positive slopes of 0.27--0.49 in a mutation-only simulation at a high diversity setting. We ask which part of the zero prediction follows from stationarity alone.
+
+\sub{A neutral model that survives the filter}
+In one sequence context take a stationary allele frequency $P$ with beta density $3p^2$ on $(0,1)$, corresponding to neutral reversible mutation parameters $(3,1)$. Draw seven copies independently conditional on $P$. The number $K$ carrying allele 1 has probabilities
+\[
+ \Pr(K=k)=3\binom7k\int_0^1 p^{k+2}(1-p)^{7-k}\,dp
+           =\frac{\binom{k+2}{2}}{120}.
+\]
+Exclude monomorphic sites and singletons of either allele. For $k=2,3,4,5$ the weights are $6,10,15,21$. The majority odds are $36/16=9/4$. Mirror the parameters in the other context. At predictor values $\pm\log3$, the population logistic slope is
+\[
+  \frac{\log(9/4)-\log(4/9)}{2\log3}\simeq0.7381.
+\]
+The rates are constant within each context. They vary between contexts in alignment with the predictor. Stationarity permits this association. The score is constructed from log mutation odds, so its slope cannot be compared numerically with the reported 0.61 as evidence of fit.
+
+\sub{Give the competing explanation a chance to fail}
+In this model the slope tends to zero at fixed sample size and bias as the mutation scale vanishes. A testable restriction survives arbitrary mixtures of beta laws favouring the same allele. With a common eligible population and the same two-copy minimum per allele, the retained majority probabilities satisfy $Q_5<Q_7<Q_9$. For this example they are $5/8$, $9/13$ and $85/116$. A reliable reversal challenges the combined sampling and model assumptions. Agreement cannot identify a cause.
+
+\src{See \cc{237}, Figs.\ 1b and 3. Supplement C proves the ordering and its assumptions, derives the joint test with diversity and retention, and gives a simultaneous sampling rule.}
+
+\pg{bridge}{IV \quad Synthesis}{One decision problem across ten cases}{21 \quad FROM WITNESSES TO EXPERIMENTS}
+A counterexample has two uses. It shows that at least one distinction remains open. It also supplies a pair of rivals against which a proposed measurement can be tested before it is recommended. The following reduction connects the ten applications to the same decision problem.
+
+\sub{Corollary 1 \quad The price of beating chance}
+Select two stipulated histories to challenge with a new measurement. Give each new channel an exact clean output law under each history and write $\delta$ for their common total variation distance. Suppose dependence between channels is unrestricted. A channel can be an entire internally linked panel. Permit one adaptive replacement in each history. For exact reports, unit costs $a=b=1$ and $n>2$, (7) gives
+\[
+ V_n=\min\left(1,\frac{n(1-\delta)}{n-2}\right),\qquad
+ n_{\rm first}=\left\lfloor\frac{2}{\delta}\right\rfloor+1\quad(\delta>0).
+\]
+For $n\le2$ or $\delta=0$, the risk is one. Indeed $s/(s-2)$ decreases, so using the entire panel minimizes the ratio, and a strict improvement requires $n\delta>2$. Equal-prior risk is half the displayed value.
+
+\sub{Why the pair and the channel must be published}
+The next table computes this exact threshold for ten explicitly constructed validation tasks. A uniform item draw reports \emph{both} the item identity and its verified label. Two prescribed label vectors differing on $d_0$ of $N$ items then have distance $d_0/N$. An unlabelled count can lose that distance. For a Bernoulli event with probabilities $p,q$, the distance is $|p-q|$.
+
+These examples fix the rival pair before data collection. Each channel has the stated marginal law. In \cc{75} a new survival floor already excludes the exact match, so we compare the target with the closest remaining rival whose recombinant frequency is $3/8$. A pairwise difficulty is a lower bound for a test required to work against a larger class. Good performance for one pair gives no general upper bound against every rival. For an unknown class use Theorem 2 when its full marginal-list assumptions hold.
+
+\key{\lab{Meaning of $n_{\rm first}$.} This is a threshold for any strict advantage over guessing under an unusually demanding failure model. It is neither the number of independent subjects for a clinical study nor the size of a panel giving 95\% accuracy.}
+\src{All ten channels are prospective mathematical examples. Marginal draws in this comparison may repeat the same index and have arbitrary dependence. A designed census without replacement has different guarantees.}
+
+\pg{designcases}{IV \quad Synthesis}{Ten explicit discrimination calculations}{21.1 \quad SAME FAILURE MODEL, DIFFERENT RECORDS}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYrr@{}}
+\toprule
+\lab{Entry}&\lab{Rivals and one additional observation}&$\boldsymbol{\delta}$&$\boldsymbol{n_{\rm first}}$\\\midrule
+\cc{152}&The two $p=4$ completions on \refp{c152c}. Draw one of the 422 unresolved labels. Only the 389 outside labels differ.&$389/422$&3\\[5pt]
+\cc{233}&A whole calibrated reversal panel classifies zero versus $A>2R^*$. Release its guaranteed decision as a single bit.&$1$&3\\[5pt]
+\cc{22}&The 52- and 53-positive assignments differ at one specified locus. Verify a uniformly drawn locus.&$1/3704$&7,409\\[5pt]
+\cc{273}&Observe joint survival of two initially present genes halfway along a fresh root edge without conditioning on its endpoint with $\lambda t=1$, $q=.5$.&$.08076$&25\\[5pt]
+\cc{290}&Compare $AC\mid BD$ to four origins. An idealized provenance indicator reveals a common A--C origin half the time if present and never otherwise.&$.50$&5\\[5pt]
+\cc{125}&Return only the bit indicating both linkage and change. Full turnover gives zero, the attaining $\rho=.40$ model gives $.12$.&$.12$&17\\[5pt]
+\cc{75}&Observe the binary survivor type under $q$ and its closest fair-origin rival with survival at least $.80$, as on \refp{c75b}.&$253/760$&7\\[5pt]
+\cc{60}&Sample an unbiased population unit for absence on both copies under the two $\kappa=10$ extremizers at $u=.893$.&$.53324$&4\\[5pt]
+\cc{266}&Observe retention of one 56 bp proposal in a $D$ stratum ($x=1$) for $\delta_{\rm retention}=\pm\log 2$. Probabilities are 1 and $1/4$.&$.75$&3\\[5pt]
+\cc{237}&Draw one site with its true orientation. Choose four distinct sites for the two competing swaps on \refp{c237b}.&$4/100$&51\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For the bacterial example $x=1$ denotes an ideal cosine maximum. For the MRI example the failure at panel level is additional to the failures allowed \emph{inside} the panel. The MC38 indicator's half-probability is stipulated. None of these hypothetical channels is assigned a measured reliability by the catalogue.
+\sub{Return to the single-label reversal}
+Change just the rival pair in the first row to the two histories on \refp{map}. Now $\delta=1/422$, so $n_{\rm first}=845$. At 844 channels the permitted failures can still erase the distinction in the worst case. A directed check of the one differing label would separate these two known histories immediately if reliable. Random draws, directed checks and a decision against \emph{all} completions have different costs.
+\src{Table 1. Distances use unrounded inputs. In the notation of Section 19 the symbol for a retention parameter differs from the total variation distance used in this table. The calculation file records exact fractions where applicable.}
+
+\pg{comm}{IV \quad Synthesis}{What separate laboratories must report}{22 \quad THE COST OF ACCESS}
+The parent-of-origin table illustrates a further decision for a data custodian. Suppose two laboratories can see the finished labels in their own regions. One knows the maternal count $h$ among untraced inside events, the other the paternal count $q$ among untraced outside events. Public information includes the fixed value of $p$. All count pairs are admissible. What is the least total communication to a receiver who needs only the sign?
+
+\sub{Proposition 7 \quad A sharp communication hierarchy}
+With deterministic, zero-error communication, the necessary and sufficient costs are one bit at a central recorder, eight bits for simultaneous fixed-width messages and five bits for public interactive messages in the worst case. The receiver has no private input. In the interactive model each turn sends one bit. Termination and the next speaker depend only on the public transcript.
+
+\pf The nonpositive region is $370h+39q\le4174$. For $h=0,\ldots,11$ the last losing column is
+\[
+ 107,\ 97,\ 88,\ 78,\ 69,\ 59,\ 50,\ 40,\ 31,\ 21,\ 12,\ 2 .
+\]
+For $h\ge12$ every column wins. There are exactly 13 distinct rows and 13 distinct columns. Each simultaneous sender must distinguish all its profiles, since two unequal profiles differ somewhere against a fixed other message. Sending profile indices suffices. Each index needs four bits.
+
+For interaction let the first laboratory send its row index, then the second send the decision bit. For necessity remove duplicate rows and columns and order the columns by increasing $q$. The resulting matrix of wins is triangular up to row reversal, with rank 13 over the reals. Its complement has rank 12. Each terminal transcript is a monochromatic rectangle because at each step only one side restricts its inputs. The matrices are sums of the corresponding rank-one rectangle indicators. There must be at least $13+12=25$ leaves, which excludes four bits. Central recording requires one bit because both decisions occur.\done
+
+\key{\lab{Access matters.} The same decision costs one, five or eight transmitted bits and can require 422--425 individual inspections when the labels must first be recovered. An information requirement must specify who already knows what.}
+\src{Rogers, Principles of Recorded Analysis, vol.\ I, Proposition 1.12.4, gives the simultaneous profile criterion. The interactive lower bound uses the standard rank argument for deterministic protocols.}
+
+\pg{units}{IV \quad Synthesis}{A change of unit can change the verdict}{23 \quad TWO BOUNDARY TESTS}
+\sub{From mutation events to children}
+At least 74 children account for the 78 hotspot events. If $C$ children contribute, at most $78-C$ maternal events can repeat a child already counted. Thus at least $41-(78-C)=C-37$ children have a maternal event. This forces a strict majority exactly when $C>74$ within the disclosed range.
+
+At $C=74$ give four children two maternal events each, 33 children one maternal event each, and 37 children one paternal event each. Select $p$ of these paternal events to be traced. This realizes 41 maternal events but only 37 children with a maternal event. Splitting repeated events among new children realizes the bound for $75\le C\le78$. A single additional yes/no fact, $C\ge75$, can therefore certify a child-level majority in this model. A negative answer to that query would leave ambiguity.
+
+\sub{From an angular shift to a field target}
+At 36 ms the cited phase conversion is $9.63\,\mu\mathrm{rad/pT}$. Put $\gamma=.2675\,\mu\mathrm{rad/(ms\,pT)}$. Consider a synthetic design with $D=24$ ms, $e=20\,\mu\mathrm{rad}$ and $L=1\,\mu\mathrm{rad/ms}$. By Proposition 3 the exact strict separation threshold is
+\[
+ \frac{2R^*}{\gamma}=\frac{2(1+40/24)}{.2675}
+                         \simeq19.94\ \mathrm{pT}.
+\]
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrl@{}}
+\toprule
+\lab{Target in the same projection}&\lab{Field}&\lab{Uniform separation}\\\midrule
+Round field target&20.00 pT&Yes\\
+Literal $0.01^\circ$ at 36 ms&18.12 pT&No\\\bottomrule
+\end{tabularx}
+\end{center}
+Here $0.01^\circ=10^6\pi/18000$ microradians. The design clears the round target by only about $0.06$ pT. Changing units and rounding before the decision can switch the conclusion. A peak phase cannot be substituted for an average regression coefficient. Neither row reports that a field was observed.
+\src{\cc{152}, evidence 3 and Rogers, Maternal origin, p.\ 2. \cc{233}, revised phase scale and Rogers, Sleep MRI, p.\ 6. The calibration budgets and common projection are assumptions.}
+
+\pg{dependency}{IV \quad Synthesis}{What dependence and filtering can erase}{24 \quad JOINT CONSTRAINTS}
+\sub{Four of thirteen lineages}
+For a sensitivity model take five independent gene calls of loss probability $.2$ within an initially sampled lineage. Given that at least one is lost, the probability of at least three losses equals
+\[
+ r=\frac{10(.2)^3(.8)^2+5(.2)^4(.8)+(.2)^5}{1-(.8)^5}
+   =\frac{181}{2101}.
+\]
+Now condition on 13 affected units and suppose each hit probability is bounded by $r$. Under independence the largest chance of at least four hits is the binomial tail $\sum_{j=4}^{13}\binom{13}{j}r^j(1-r)^{13-j}\simeq.02089$, by monotonicity and equality at the cap. Under arbitrary dependence the sharp upper bound is $13r/4\simeq.27999$. With that probability choose four uniformly distributed hits, otherwise none. Each marginal equals $r$ and Markov's bound is tight.
+
+This example isolates the effect of dependence. The illustrative rate $.2$ is not fitted to the catalogue, and the calculation is separate from the moment constraint in Section 14. Even when a lineage hit is genuine, its timing may be unresolved.
+
+\sub{The MC38 threshold when only totals are kept}
+In the totals model, let a block of at least two representatives require $m_0$ distinct founder markers. Allow $P$ private and $s$ shared slots regardless of support, $F$ completely hidden markers, and at most $e_i$ missed partially observed markers for member $i$. Four origins are forced exactly when every permitted pair $ij$ satisfies
+\[
+                  m_0>F+s+\min(P,e_i+e_j).
+\]
+Indeed every private founder marker in a merged block misses at least one member of a chosen pair. Conversely merge just a failing pair. Place up to $s$ markers in shared slots, assign at most $e_i+e_j$ private slots by charging the missing side, and hide the deficit. Fill extras with background. For $P=665$, $s=1$, $e_i=2$, $F=1$, equality at six permits a merger. Seven excludes it. The support-aware result on \refp{c290b} explains why this shortcut is specific to the coarser record.
+\src{Rogers, Hair-cell genes, Theorems 3--4, and MC38, Corollary 4. The thresholds depend on what the measurement actually counts. No marker retention parameters are estimated here.}
+
+\pg{found1}{IV \quad Mathematical foundations}{Strong associations can coexist with ambiguity}{25 \quad COMPANION PAPERS 5 AND 10}
+Four companion papers directly study the records in Sections 11, 12, 14 and 15. The other six address different catalogue entries. Sections 25--27 use them to test the method against additional records. Their measurements do not enter the ten main calculations.
+
+\sub{Historical attribution in retrocopies \quad \cc{304}}
+In the mammalian comparison, 131 of 1,750 RNA-derived entries and 2 of 1,337 DNA controls have dense clusters. Removing at most 36 duplicate RNA entries hurts the ratio most by removing 36 positives. Removing a positive reduces the rate whenever failures remain. Thus even the lowest ratio is
+\[
+                        \frac{95/1714}{2/1337}=37.0522\ldots .
+\]
+This is strong descriptive separation. The human attribution problem has a different answer. Let a latent edit $e$ have law $K_x$, followed by insertion $z$ with law $L_x(\cdot\mid e)$ and a downstream record drawn from $D_x(\cdot\mid z)$. An unrestricted copying alternative uses no edit and the insertion kernel $\sum_e K_x(e)L_x(\cdot\mid e)$. The entire downstream law agrees. This argument depends on allowing that mixture and on the absence of an independent trace of the edit.
+
+A bound on isolated errors cannot constrain correlated clusters without a transfer assumption. Condition on 21 discordant calls selected without regard to direction. Fix the order and blocks of size at most $b$. All 21 point forward. Under a fair-direction null assume each successive block is all forward with probability at most $1/2$ conditional on previous successes. The chain rule gives $2^{-k}$ as a bound for $k$ blocks. Maximizing over allowed partitions gives $2^{-\lceil21/b\rceil}$, attained by independent fair signs on the fewest possible blocks. It crosses 5\% between $b=5$ and $6$.
+
+\sub{RNA and protein in sarcalumenin \quad \cc{281}}
+With common tissue weights write the R/R-to-D/D intact long-form protein ratio as $rH$. Here $r$ compares in-frame long RNA shares and $H$ multiplies the total RNA and effective yield ratios. A decrease requires $H<1/r$. Treating the displayed shares as exact gives $8/3$ in skeletal muscle and $32/13$ in ventricle. Plasma peptide associations are relevant but do not supply these tissue-specific factors. Evidence for the retained segment likewise differs from a quantitative assay of the bypass product.
+\src{Rogers, Paper 5, pp.\ 3--6, and Paper 10, pp.\ 2--3 and 8. See \cc{304}, evidence on clusters and duplicate cattle entries, and \cc{281}, Fig.\ 4 and genetic associations. Sarapultsev and Hu report peptide support for segment retention.}
+
+\pg{found2}{IV \quad Mathematical foundations}{A final arrangement can hide its history}{26 \quad COMPANION PAPERS 6 AND 7}
+\sub{Fragments and original insertions \quad \cc{49}}
+Take a source tract $L_iU_iR_i$ with piece lengths $a,2a,a$. Nest tract $i+1$ after $L_i$ in tract $i$. With ten sources the final bases read
+\[
+                 L_1 L_2\cdots L_{10}U_{10}R_{10}\cdots U_1R_1.
+\]
+One history inserts ten tracts of length $4a$. Another appends all thirty pieces in the displayed order, with longest length $2a$. At either $a=162$ or $240$ the first history has all tracts above 600 bases and the second all below. Repeating 2,700 groups gives 27,000 versus 81,000 insertions. The example uses a fixed mask selecting the end pieces and synthetic source intervals. It does not reconstruct the actual chromosome.
+
+For a separate question, 10,146 positive junction tests among 10,548 imply a run of at least $\lceil10146/403\rceil=26$ consecutive positive test ranks. Spread hits evenly among gaps between misses for equality. This conclusion supplies no common carrier. A proof that neighbours must come from different tracts requires complete relevant boundaries or a rule for missing bases. That qualification matters when using linkage in Section 17.
+
+\sub{Episodes and segments in corals \quad \cc{286}}
+In a two-pair presence model, eight contrasting rows lie on one side and two on the other. Allow ancestral carriage, an entry carrying all rows on one side, and one loss or ignored row costing one unit. Distinct sides cannot be resolved by a single entry. With combined allowance $s$, the least number of entries is
+\[
+                   \ind\{s<10\}+\ind\{s<2\}.
+\]
+With no entry all ten rows cost a unit. One entry can save at most eight, and two cover all. For the length-restricted three-row subset the split is one and two, so the formula becomes $\ind\{s<3\}+\ind\{s<1\}$. A single exception erases the repetition guarantee only in that reduced example. A sequence match in a relative imposes a shared-site constraint only when positional homology is justified.
+\src{Rogers, Paper 6, pp.\ 5--6 and 11--12, and Paper 7, Corollary 2 and its length-restricted calculation. \cc{49} tests recurrence in another animal. \cc{286} also reports junction-spanning reads as evidence for physical integration.}
+
+\pg{found3}{IV \quad Mathematical foundations}{What is the denominator of a discovery?}{27 \quad COMPANION PAPERS 8 AND 9}
+\sub{Runs and species in the frog BRCA1 analysis \quad \cc{229}}
+Nine outgroup runs detected a transcript. None of 84 focal runs did, despite detection of other repair transcripts. The report also includes genome analyses and flags a possible duplicate library. Consider the RNA table alone, conditional on exactly nine detections in total across the nine outgroup runs and $b$ focal runs from species retaining an intact copy. If the positions are exchangeable, the observed extreme split has probability
+\[
+                        \binom{9+b}{9}^{-1}.
+\]
+The totals over groups and 17 species allow one retained species to supply just one run. At $b=1$ the probability is $.10$. At $b=2$ it is $1/55$. Thus a 5\% test that rejects on the observed split cannot rule out every retention pattern uniformly using those totals. Run identities, dependence and genomic evidence can alter this analysis. The statement concerns the weakest admissible alternative, even when retention in all species looks very unlikely.
+
+\sub{Reads and animals in the caddisfly comparison \quad \cc{88}}
+For RNA A, inferred males had 3,432 joins among 20,451 reads and inferred females one among 31,916. The pooled rate ratio is about 5,356. Suppose each animal supplies at least one read. One of eight males can carry every join in 20,444 reads. Seven others each contribute a single failure. One of twelve females can have the only join in one read. This gives
+\[
+      \overline r_M-\overline r_F
+       =\frac{3432}{8\cdot20444}-\frac1{12}\simeq-.06235 .
+\]
+This is sharp since no male denominator exceeds 20,444 and the female mean cannot exceed $1/12$. The report also describes agreement with inferred sex. If it implies strict individual ordering on the same scores, this witness is excluded and Paper 9 proves a sharp lower bound of $+.02596954$. The ranking information changes the answer.
+
+A smaller disclosure certifies positivity. Establish that the sole positive female contributed at least four eligible reads. Then $1/48<3432/(8\cdot20444)<1/36$. At three or fewer the worst-case male allocation still permits reversal.
+\src{Rogers, Paper 8, Theorems 1 and 6, and Paper 9, Proposition 1 and Theorem 2. See \cc{229}, Figs.\ 1--2, and \cc{88}, Figs.\ 1--2 and run selection. Strict ordering is conditional on the precise definition of the reported scores.}
+
+\pg{protocol}{IV \quad The Recorded Analysis test}{A seven-step test for a discovery claim}{28 \quad REUSABLE PROCEDURE}
+Run the test once per scientific claim. Use a separate line for a descriptive pattern, its interpretation and a proposed cause. Keep the evidence for the claim visible alongside the following decisions.
+
+\by{1 \quad State the question.} Write the target $Q$, the unit, population, time and threshold. Define a tie and decide whether the analyst may abstain. Give the two rival answers and the loss attached to each wrong decision. Separate a statement about sampled events from a statement about people or mechanisms.
+
+\by{2 \quad Describe the observation.} List what the analyst receives, with source, version and units. Record controls, failures, exclusions, linkage, rounding, reuse, selection and denominators. Describe $R$ or the observation law. Mark each quantity as observed, reconstructed or assumed.
+
+\by{3 \quad List compatible histories.} Write the constraints before computing extremes. Include the same calibration and the same underlying subjects wherever reused. Check nonemptiness. If no history fits, report a conflict. Do not infer the conjecture from an empty set.
+
+\by{4 \quad Find the decision boundary.} Compute $\inf Q$ and $\sup Q$ and test whether each endpoint is attained. For a strict claim $Q>t$, search directly for a feasible $Q\le t$. Check holes in the set if the claim excludes a particular value. Vary error and selection allowances until the decision first changes.
+
+\by{5 \quad Try to defeat the conclusion.} Exhibit the two histories and reproduce every included observation under both. Name any controls left outside the construction. For a claim about unlimited replication, prove equality of the whole law for the stated sampling process. Matching means is insufficient.
+
+\by{6 \quad Price the missing observation.} Name an obtainable refinement, its error model and who can observe it. Prove a lower bound and give an achieving protocol, or state the remaining gap. Use (3) for a finite noisy panel only where its joint assumptions apply.
+
+\by{7 \quad Compare under identical conditions.} Rerun the decision on the enlarged record. Keep population, calibration, loss and evidence access fixed except for the declared change. Report the surviving conclusion, the first assumption that can overturn it, and one result that would change the verdict.
+\src{Adapted from Rogers, Principles of Recorded Analysis, 3rd ed., guide M2 and vol.\ I, \S1.12. The accompanying fillable worksheet records all seven steps, the evidence boundary and the review decision.}
+
+\pg{worked}{IV \quad The Recorded Analysis test}{Worked test with an exact stopping rule}{28.1 \quad APPLYING THE SEVEN STEPS TO CONJECTURE 152}
+\by{1 \quad Target.} Decide $\Delta>0$ among all 818 recorded duplications. Require zero error. An interim verdict may be open. The unit is an event.
+
+\by{2 \quad Record.} Take the most paternal disclosed hotspot table, $p=4$, as a worked case. There are 33 unresolved inside and 389 outside. Preserve the existing assignments and the controls on hotspot discovery.
+
+\by{3 \quad Histories.} Let $h$ count unresolved inside events eventually confirmed maternal and $q$ unresolved outside events confirmed paternal. Initially $(h,q)$ ranges over $\{0,\ldots,33\}\times\{0,\ldots,389\}$, giving 13,260 count pairs.
+
+\by{4 \quad Boundary.} Multiply the contrast by 28,860. The sign is that of $370h+39q-4174$. There are 666 negative count pairs and 12,594 positive ones. Their relative counts cannot be interpreted as posterior odds.
+
+\by{5 \quad Defeat attempt.} Both $(0,0)$ and $(0,389)$ agree with the entire assigned table. They give opposite signs. The separate hotspot-majority claim survives because at least 41 events are maternal.
+
+\by{6 \quad Additional information.} After checking $i$ inside and $j$ outside labels, let $u,v$ be the favourable counts found in each. Compute
+\[
+  L=370u+39v,\qquad
+  U=L+370(33-i)+39(389-j).
+\]
+Stop positive if $L>4174$. Stop nonpositive if $U\le4174$. Otherwise continue or report open. Both extreme completions are feasible, so no exact decision using only this transcript can stop sooner on an open branch.
+
+\by{7 \quad Retest.} Eleven favourable inside checks alone give $L=4070$. The twelfth gives $4440$, certifying positivity. Conversely 33 inside and 282 outside checks all adverse give $U=4173$, certifying a negative contrast. These are the shortest possible favourable and adverse certificates, since each inside check removes or supplies more weight than any outside check. In the worst case all 422 labels may be needed.
+
+\key{\lab{Reportable result.} The hotspot majority is identified conditional on the assigned calls. The all-event regional difference remains open without new labels or justified tracing constraints. None of the hypothetical checks above was performed.}
+\src{The program audit152.py implements the rule for all four disclosed values of $p$. Replace 33 by $37-p$. The coefficient scale follows from $28860/78=370$ and $28860/740=39$.}
+
+\pg{trial}{IV \quad The Recorded Analysis test}{Better evidence or a better prompt?}{28.2 \quad A PAIRED EXPERIMENT FOR CLAUDE}
+Consider the orientation comparison on \refp{c237b}. Eight sites have fit-favoured counts out of ten. Three reported improving sites form $A$ and the remaining five form $B$. The analyst knows the pooled counts and the sum in $A$. One erroneous ancestral call moves a site between groups without changing its fit-favoured count.
+
+\sub{An information limit with a known answer}
+Take the pool $(2,2,3,4,7,7,8,8)$ with sum 17 in $A$. Both feasible splits give the same uncorrected advantage $7/150$. Minimising over no change or any one transfer yields
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Original counts in $A$ & Maximum in $A$ & Worst advantage\\\midrule
+$3,7,7$ & 7 & $+1/60$\\
+$2,7,8$ & 8 & $-1/60$\\\bottomrule
+\end{tabular}
+\end{center}
+A definitive answer from the pool alone must fail on one row. Across all 212,355 sorted split tables with counts from 1 to 9, there are 146,635 distinct pooled records including the sum. Of these, 3,145 admit both verdicts. Recording the original maximum in $A$ resolves every one. In 865 cases the lower endpoint is exactly zero and the upper is positive. Supplement D proves that two additional bits suffice for the exact margin.
+
+\sub{A separate test of model performance}
+Run the supplied 40 cases in four fresh sessions each. Cross the original and enriched records with an ordinary checking prompt and an explicit enumeration prompt. Lock the model, reasoning budget and tools. Require the verdict and both endpoints of the possible worst margin, scaled by 600. Preserve failed answers.
+
+\key{\lab{Primary comparison.} On the original record, count paired wins and losses on exact answers. Require more wins than losses without increasing invalid or unjustified definitive answers. For attainable endpoints $L,U$, return UNKNOWN exactly when $L\le0<U$.}
+\src{The package supplies 160 prompts, a private key, settings sheet and scorer. The enumeration is complete. Claude has not been run. This tests one prompt pair on one synthetic task.}
+
+\pg{concl}{IV \quad The Recorded Analysis test}{Recorded Analysis as a review standard}{29 \quad ERROR CONTROL AND CONCLUSIONS}
+The seven steps distinguish an exact implication from a conclusion that holds with a controlled risk of error. A small compatible set is useful only if it was constructed in a way that protects the intended claim.
+
+\sub{A coverage guarantee including abstention}
+For a history $x$, let $C(Y)$ be a random set of histories satisfying $\inf_x\pr_x\{x\in C(Y)\}\ge1-\alpha$. Report an answer only if $C(Y)$ is nonempty and every member gives that answer. Then
+\[
+   \sup_x\pr_x\{\text{an incorrect answer is issued}\}\le\alpha .
+\]
+On the coverage event the true history is among those agreeing. Thus an incorrect answer requires coverage failure. This does not bound the error probability \emph{conditional on issuing an answer}. Report abstentions and power separately.
+
+A single simultaneous confidence set protects all questions answered by agreement on that set. With separate valid sets one may instead budget $\sum_j\alpha_j\le\alpha$ by the union bound. Choosing targets after screening or repeatedly testing until success requires selection-aware or simultaneous validity. For repeated inspection use a time-uniform set, a prespecified horizon with an error budget, or the exact logical stopping rule of Section 28.1.
+
+\sub{What should accompany a conjecture}
+We recommend that the published record include one explicit rival, a statement of which observations both explanations reproduce, a bound on the ambiguity, and a measurement capable of changing the decision. A human reviewer should check whether the alleged rival respects the biology. A statistical reviewer should check both the attainable rule and its converse.
+
+A broad model can contain implausible histories. A narrow one can bake the answer into its assumptions. The evidence that justifies excluding a rival is therefore part of the scientific result. On these ten cases we find support for a separate discrimination assessment alongside existing curation and rederivation. We do not estimate how often the programme is right, claim a general advantage over human discovery or infer that adding this test has already improved empirical accuracy.
+
+\key{\lab{Recommendation.} Add Recorded Analysis to conjecture review. Report what the evidence can distinguish alongside what it supports. For the opening example, retain the hotspot majority, leave the regional comparison open and publish the exact condition under which that answer changes.}
+\src{The coverage statement is an elementary event inclusion. The three audit budgets appear on \refp{budgets}, the stationary alternative on \refp{neutral} and the prospective prompt trial on \refp{trial}. Scientific validation remains open.}
+
+\pg{checks}{V \quad Verification and sources}{Where each companion paper enters}{30 \quad SOURCE CONCORDANCE}
+The companion archives contain ten earlier research manuscripts by Adam Rogers, dated 28 December 2026. Some use the longer byline Adam Anthony Rogers. The table identifies the result used from each. The ten main entries and ten source papers overlap in four places. There are sixteen distinct catalogue identifiers across both sets.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}rlL{3.9cm}Yr@{}}
+\toprule
+\lab{No.}&\lab{ID}&\lab{Source locator}&\lab{Use in this paper}&\lab{Page}\\\midrule
+1&\cc{233}&Sleep MRI, pp.\ 2--6&Projection, robust echo design and field-unit boundary&\pageref{c233}, \pageref{units}\\[4pt]
+2&\cc{152}&Maternal origin, pp.\ 1--5&Completion set, tracing disparity, child and audit distinctions&\pageref{c152}, \pageref{worked}\\[4pt]
+3&\cc{290}&MC38, Theorem 3 and Corollary 4&Founder loss capacity, extended here to exact marker supports&\pageref{c290}, \pageref{dependency}\\[4pt]
+4&\cc{273}&Hair-cell genes, Theorems 2--4&Equal node laws and dependence-sensitive tail bounds&\pageref{c273}, \pageref{dependency}\\[4pt]
+5&\cc{304}&Human retrocopies, pp.\ 3--6&Historical kernel substitution, directional blocks and duplicates&\pageref{found1}\\[4pt]
+6&\cc{49}&Chromosome fragments, pp.\ 5--6, 11--12&Nested versus short insertion histories and junction runs&\pageref{found2}\\[4pt]
+7&\cc{286}&Coral transfers, pp.\ 4--6&Minimum episodes under error and loss budgets&\pageref{found2}\\[4pt]
+8&\cc{229}&Frog BRCA1, Theorems 1 and 6&Weakest retained species under a detection model&\pageref{found3}\\[4pt]
+9&\cc{88}&Caddisfly RNA, pp.\ 2--4&Integer pooling reversal and the ordering constraint&\pageref{found3}\\[4pt]
+10&\cc{281}&Sarcalumenin, pp.\ 2--3, 5--6&RNA-to-protein calibration and donor heterogeneity&\pageref{found1}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\sub{A second result from the protein study}
+At the least favourable pool sizes allowed by rounding in Paper 10, Theorem 4, the minimum cross-product margin for the first $e\le71$ adverse allele changes is $331481-4705e$. It is $2131$ at 70 and $-2574$ at 71. Yet under the donor-allocation model of Theorem 5, with 58 assumed contributors, every count from zero to 58 donors with positive within-donor association can fit the same pooled table $(665,1984,1056,3649)$ in $(B_R,B_D,F_R,F_D)$ order, with $B$ for bypass and $F$ for full exon. Pooled robustness can coexist with complete uncertainty about prevalence.
+\src{The original manuscripts, including their own references and assumptions, are preserved in the ten source archives. They are technical antecedents of this paper, not independent replications of it.}
+
+\pg{refs}{V \quad Verification and sources}{Evidence base and computational checks}{31 \quad PRIMARY SOURCES AND REPRODUCIBILITY}
+\lab{Programme.} Anthropic, \href{https://www.anthropic.com/conjectures}{\emph{Introducing Claude Conjectures}}, 17 December 2026. P.\ H.\ Yoon et al., \href{https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf}{\emph{Scaling agentic discovery reveals anomalous biological phenomena}}, preprint, \doi{10.64898/2026.12.17.774882}. See printed pp.\ 11--12, 14--19, 28, 31, 37, 39, 49 and 51. The data availability section points to separate packages.
+
+\lab{Catalogue.} Anthropic, \emph{Claude Conjectures}, Genome Gazing, public reports consulted 28 December 2026. The linked IDs provide the primary sources. The case pages give figure and methods locators.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYlY@{}}
+\toprule
+\cc{152}&Human duplications&\cc{233}&Sleep MRI, revised appendix\\
+\cc{22}&Shark olfactory receptors&\cc{273}&Mammalian hair-cell genes\\
+\cc{290}&MC38 tumour origins&\cc{125}&Seasonal ciliate variants\\
+\cc{75}&\textit{Trichoplax} order&\cc{60}&Bdelloid excision\\
+\cc{266}&Spacer length changes&\cc{237}&Two-turn periodicity\\\midrule
+\cc{304}&Inherited RNA edits&\cc{281}&Long-form sarcalumenin\\
+\cc{49}&Chromosome mosaics&\cc{286}&Coral DNA transfers\\
+\cc{229}&BRCA1 in frogs&\cc{88}&Caddisfly RNA joins\\\bottomrule
+\end{tabularx}
+\end{center}
+\lab{Scope.} We examined the public text, reported controls, methodological descriptions, linked data identifiers and relevant technical-report supplements. We did not reproduce the raw sequence, read, imaging or benchmark pipelines. A reported estimate is attributed to its source. Its use as a fixed input to a sensitivity analysis does not remove its sampling error.
+
+\sub{What was checked}
+We compared the reduced optimisation with full finite joint programmes. One suite exercises 201 problems including linked convex uncertainty. A second exercises 196 including set-valued reports. The largest numerical differences were below $10^{-14}$ at tolerance $10^{-8}$. A further 240 binary games, half with linked calibration, agreed within $10^{-14}$. Exact checks cover the audit boundaries. All 15 original package commands ran successfully. The 13 regenerated CSV files agreed byte for byte with their archived counterparts.
+
+These tests can expose implementation errors. They cannot establish a theorem by enumeration of finitely many instances, authenticate the original empirical measurements or substitute for specialist judgement.
+\src{The handoff includes the technical supplement, verification scripts, archived results, original studies and source register. No new participant data were collected.}
+
+\pg{mathrefs}{V \quad Verification and sources}{Mathematical references and disclosures}{32 \quad SELECTED REFERENCES}
+\begingroup\small\setlength{\parskip}{5pt}
+\by{1} A.\ A.\ Rogers (2026). \emph{Principles of Recorded Analysis}, 3rd ed., vols.\ I--IX. Quotiens Press. Reading guide M1--M2 and vol.\ I, \S1.12, especially Proposition 1.12.4. The ten companion manuscripts are indexed on \refp{checks}.
+
+\by{2} T.\ J.\ Rothenberg (1971). \href{https://pages.stern.nyu.edu/~dbackus/Identification/Rothenberg_id_Econometrica_71.pdf}{Identification in parametric models}. \emph{Econometrica} 39, 577--591.
+
+\by{3} J.\ L.\ Horowitz and C.\ F.\ Manski (1998). Censoring of outcomes and regressors due to survey nonresponse. \emph{Journal of Econometrics} 84, 37--58. \doi{10.1016/S0304-4076(97)00077-8}.
+
+\by{4} M.\ Sion (1958). \href{https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-p.pdf}{On general minimax theorems}. \emph{Pacific Journal of Mathematics} 8, 171--176.
+
+\by{5} T.\ Hailperin (1965). Best possible inequalities for the probability of a logical function of events. \emph{American Mathematical Monthly} 72. \doi{10.1080/00029890.1965.11970533}.
+
+\by{6} B.\ Rüger (1978). Das maximale Signifikanzniveau des Tests “Lehne $H_0$ ab, wenn $k$ unter $n$ gegebenen Tests zur Ablehnung führen”. \emph{Metrika} 25, 171--178. \doi{10.1007/BF02204362}.
+
+\by{7} D.\ Padmanabhan, S.\ D.\ Ahipasaoglu, A.\ Ramachandra and K.\ Natarajan. Extremal probability bounds in combinatorial optimization. \doi{10.1137/21M1442504}. See also \href{https://optimization-online.org/wp-content/uploads/2021/08/8566-1.pdf}{working paper}, equation (2.4).
+
+\by{8} H.\ de Oliveira, Y.\ Ishii and X.\ Lin (2026). Robust aggregation of correlated information. \emph{Review of Economic Studies}. \doi{10.1093/restud/rdag117}.
+
+\by{9} M.\ S.\ Pydi and V.\ Jog (2020). \href{https://proceedings.mlr.press/v119/pydi20a.html}{Adversarial risk via optimal transport and optimal couplings}. \emph{Proceedings of Machine Learning Research} 119.
+
+\by{10} Y.\ Guo and Y.\ Kong (2025). Robust aggregation with adversarial experts. \emph{The Web Conference}, 3952--3967. \doi{10.1145/3696410.3714557}.
+
+\by{11} C.\ Scott (2015). \href{https://proceedings.mlr.press/v38/scott15.html}{A rate of convergence for mixture proportion estimation, with application to learning from noisy labels}. \emph{PMLR} 38, Proposition 2.
+
+\by{12} J.-F.\ Mai and M.\ Scherer (2009). Lévy-frailty copulas. \emph{Journal of Multivariate Analysis}. \doi{10.1016/j.jmva.2009.01.010}.
+
+\by{13} A.\ Sarapultsev and D.\ Hu (2026). Sarcalumenin residues 405--479 in human muscle and predicted local ion enrichment upon deletion. Preprint, v1. \doi{10.20944/preprints202612.3016.v1}.
+\endgroup
+\src{OpenAI ChatGPT assisted with research, derivation, writing, critical checks and programming. Automated checks and AI review are distinct from independent specialist review, which remains outstanding. The work is unaffiliated with Anthropic.}
+\end{document}

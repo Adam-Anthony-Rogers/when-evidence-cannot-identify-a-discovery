@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the research paper using the preferred citation below."
+title: "When Evidence Cannot Identify a Discovery — replication data and code"
+type: dataset
+authors:
+  - family-names: Rogers
+    given-names: Adam Anthony
+    affiliation: "Swanson Reed, Fort Worth, Texas, USA"
+date-released: 2026-12-28
+preferred-citation:
+  type: report
+  title: "When Evidence Cannot Identify a Discovery"
+  authors:
+    - family-names: Rogers
+      given-names: Adam Anthony
+      affiliation: "Swanson Reed, Fort Worth, Texas, USA"
+  collection-title: "Quotiens Research Series"
+  institution:
+    name: "Quotiens Research Series"
+    city: "Fort Worth"
+    region: "Texas"
+    country: US
+  year: 2026
+  month: 12
+  date-released: 2026-12-28

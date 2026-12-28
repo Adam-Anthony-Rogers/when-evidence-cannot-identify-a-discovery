@@ -1,0 +1,838 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,tikz}
+\definecolor{ink}{HTML}{145763}
+\usepackage[colorlinks,urlcolor=ink,pdfauthor={Adam Anthony Rogers},pdftitle={Technical Supplement to When Evidence Cannot Identify a Discovery}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink} QUOTIENS RESEARCH SERIES}\rhead{\small Adam Anthony Rogers}\rfoot{\small\thepage}\lfoot{\small Technical supplement \quad Published 28 December 2026}
+\setlength{\headheight}{15pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{ink}#1\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sub}[1]{\par{\bfseries\color{ink}#1\par}}
+\newcommand{\pg}[1]{\newpage\pdfbookmark[1]{#1}{base.\thepage}\sect{#1}}
+\raggedbottom
+
+\renewcommand{\thepage}{S\arabic{page}}
+\begin{document}\thispagestyle{empty}
+{\color{ink}\sffamily\bfseries QUOTIENS RESEARCH SERIES \hfill TECHNICAL SUPPLEMENT}
+\vspace{12mm}
+
+{\fontsize{28}{32}\selectfont\bfseries\color{ink}When Evidence Cannot\\Identify a Discovery\par}
+\medskip
+{\large\bfseries Adam Anthony Rogers}\par Swanson Reed, Fort Worth, Texas, USA\par{\color{ink}\sffamily\small Published 28 December 2026 \quad / \quad \textcopyright\ 2026 Adam Anthony Rogers}
+\sect{Three questions for the same record}
+\sub{A. Which missing labels should be checked?}
+Pages S2--S5 give the sensitivity analysis and the exact finite optimisation for a fixed 36-check design. The check is an error-free resolution of one previously untraced event. The sampling pattern is known here. Applying the unrestricted-dependence theorem from the main paper would discard the known sampling law.
+
+\sub{B. When does an audit guarantee a decision?}
+Pages S6--S8 give the comparison with equal and proportional allocation, then prove the exact cost of certainty for hypotheses separated by ten percentage points. B.2 isolates the cost of zero false positives. The unrestricted sign problem in Proposition 2 of the main paper has no such separation.
+
+\sub{C. What does stationary mutation predict?}
+Pages S9--S28 derive a counterexample for C237, a growing-sample limit and an exact test of three jointly observed quantities. The final page gives a proposed sampling design. A context score constructed from log mutation odds is used for the counterexample. No catalogue score is fitted.
+
+\sub{D. What can better prompting achieve?}
+Pages S29--S35 derive a finite sensitivity problem, report the complete enumeration and specify the paired Claude trial. The trial compares prompts at fixed information. Separate computations measure how much a new observation can resolve.
+
+\sect{Reading the notation}
+The catalogue IDs refer to the main paper. Symbols are local to each part. In Parts A and B, $u$ inside and $b$ outside correspond to $h$ and $q$ of main Section 11.2. The signed difference has the same value in either notation. In Part C, $b$ is a mutation scale. In Part D, $A$ and $B$ are groups of sites. The manuscript and this supplement use separate theorem numbers.
+\pg{A.1 \quad How much selective tracing would reverse the result?}
+The missing-label interval in main Section 11 permits arbitrary completions. A second question is how differently the traced and untraced calls must be composed for the inside advantage to disappear. We use completed-table odds ratios as a finite sensitivity measure. These ratios describe a finite table. They are not estimates of tracing probabilities in a population.
+
+Let $R=37-p$ be the untraced inside count. Here $u,v$ are maternal counts among untraced calls inside and outside. Compare maternal versus paternal odds in traced and untraced calls within each region, orienting the two ratios in opposite directions:
+\[
+ A=\frac{41(R-u)}{pu},\qquad B=\frac{244v}{107(389-v)},\qquad
+ \Gamma_{\rm odds}=\max(A,A^{-1},B,B^{-1}).
+\]
+Set $\Gamma_{\rm odds}=\infty$ when an untraced category is empty. The main paper uses ratios of tracing fractions. Here the numerator and denominator compare tracing \emph{odds}.
+
+\sub{Theorem A.1. Sharp reversal threshold}
+The least $\Gamma_{\rm odds}$ compatible with $\Delta\le0$ is given below. The displayed pair is one attaining completion for each possible traced paternal count.
+\begin{center}\begin{tabular}{rrrrr}
+\toprule
+$p$&$R$&$(u,v)$&Exact minimum&Approximation\\\midrule
+1&36&$(10,377)$&$533/5$&106.600\\
+2&35&$(9,368)$&$533/9$&59.222\\
+3&34&$(9,368)$&$89792/2247$&39.961\\
+4&33&$(8,358)$&$1025/32$&32.031\\\bottomrule
+\end{tabular}\end{center}
+\textit{Proof.} Reversal requires $v\ge v_*(u)=\lceil740(41+u)/78\rceil-107$. Thus $u\le11$ and $v\ge282$. Throughout this region both ratios exceed one. For each $u$ use the smallest feasible $v$ since $B$ increases. Now $A$ decreases and $B(v_*(u))$ increases. It suffices to compare the last integer before their crossing and the first after, including boundary values if no crossing occurs. Substitution gives the table. For example, at $p=4$, $u\le8$ forces $A\ge1025/32$ and $u\ge9$ forces $B\ge89792/2247$. The choice $(8,358)$ attains the smaller bound. $\square$
+
+A bound strictly below $32.03125$ therefore forces the comparison across the reported range. The source does not establish such a bound. Errors in traced labels could invalidate it.
+\pg{A.2 \quad A test using both sets of missing labels}
+The preceding result requires a sensitivity assumption. Here we exchange that assumption for random observation. Suppose the untraced lists can be enumerated and sampled calls can be resolved without error. Let $b=389-v$ count untraced outside calls of paternal origin. The all-call difference is exactly
+\[
+             \Delta=(740u+78b-8348)/57720 .
+\]
+An inside maternal resolution has about 9.49 times the leverage of an outside paternal resolution. That fact alone does not determine the best allocation, because either group may contain the evidence needed to reject the null.
+
+\sub{Design question}
+For an illustrative budget of 36 labels, test $H_0:\Delta\le0$ against $\Delta\ge0.10$. The target of ten percentage points and budget were selected for this analysis. Outcomes in the indifference region $0<\Delta<0.10$ have no stipulated power guarantee. Limit false positives to 5\% uniformly over the null.
+
+Fix $m$ checks inside and $n=36-m$ outside. Draw independently and uniformly without replacement in the two lists. Write $X$ for inside maternal and $Y$ for outside paternal resolutions. Their probability mass at $(x,y)$ is
+\[
+ P_{ub}(x,y)=
+ \frac{\binom ux\binom{R-u}{m-x}}{\binom Rm}
+ \frac{\binom by\binom{389-b}{n-y}}{\binom{389}n}.
+\]
+Impossible combinations count as zero. Only the audit draws and decision randomization are random. The origins can be arbitrarily correlated within families. Sampling children rather than calls, differential failure to resolve a call or changing the allocation after seeing responses changes this experiment.
+
+\sub{Why counts are sufficient for this design problem}
+Assume there is no information identifying favored locations within either list. Randomly permuting each list before a test averages over completions at the same totals. This cannot increase worst null rejection or reduce minimum alternative rejection. Conditional on $X,Y$, all within-list orders are equiprobable under this randomization. Thus the symmetrized rule is a rejection probability $w_{xy}\in[0,1]$.
+
+We additionally require monotonicity in both counts. More favorable labels must never reduce rejection probability. This is an explicit design restriction. We optimize among fixed integer allocations, excluding randomized allocations and adaptive changes between lists.
+\pg{A.3 \quad Exact reduction and numerical certificates}
+\sub{Theorem A.2. Two boundaries suffice}
+Let $N$ have rows $P_{u,b_0(u)}$ for $0\le u\le11$ and let $A$ have rows $P_{u,b_1(u)}$ for $0\le u\le R$, where
+\[
+ b_0(u)=\left\lfloor(8348-740u)/78\right\rfloor,\quad
+ b_1(u)=\max\{0,\lceil(14120-740u)/78\rceil\}.
+\]
+Let $D$ have rows $e_i-e_j$ for adjacent cells with $j$ one step more favorable than $i$. The optimal minimum power for this split is
+\[
+ V_m=\max\{z:Nw\le .05{\bf1},\ Aw\ge z{\bf1},\
+                        Dw\le0,\ 0\le w\le1\}.
+\]
+\textit{Proof.} Select the same random subset before and after changing a single unfavorable label to favorable. Neither observed count can decrease. Thus every increasing rejection rule has nondecreasing expectation in each total. At fixed $u$ the worst admissible null has largest $b$, and the least favorable alternative has smallest $b$. Solving the two inequalities gives the boundaries. No $u>11$ allows the null. The program lists exactly the resulting restrictions. $\square$
+
+\sub{How to verify the optimum without trusting a solver}
+For any nonnegative vectors $\lambda,\mu,\nu$ with $\mathbf1^\top\mu=1$, one has
+\[
+ V_m\le .05{\bf1}^\top\lambda+
+  {\bf1}^\top[A^\top\mu-N^\top\lambda-D^\top\nu]_+ .
+\]
+Indeed $z\le\mu^\top Aw$. Subtract the weighted null and order rows, add their known upper bounds and use $0\le w\le1$ on the residual. Conversely every feasible rule certifies a lower bound $\min Aw$.
+
+The supplement uses numerical optimization only to propose the rule and multipliers. It rounds the rule, restores monotonicity by cumulative maxima and scales it down if necessary to enforce the size limit. Integer binomial counts and rational arithmetic then verify both inequalities, including the positive residual. For each $R$, the winning lower bound exceeds every other split's upper bound. This certifies the exact allocation despite a small numerical interval for the power.
+\pg{A.4 \quad What the 36 checks buy}
+The comparison holds the total effort, null, effect threshold and false-positive limit fixed. Each column optimizes the decision rule for its allocation. Proportional sampling rounded to the nearest whole call gives three inside checks in all four cases. Equal allocation uses 18. The last column is the highest upper bound among competing allocations.
+\begin{center}
+\small\begin{tabular}{rrrrrr}
+\toprule
+$R$&Proportional&Equal&Best inside/outside&Best power&Runner-up cap\\\midrule
+33&20.86\%&54.34\%&13 / 23&58.44\%&58.338\%\\
+34&20.16\%&54.34\%&14 / 22&57.83\%&57.795\%\\
+35&19.54\%&54.28\%&14 / 22&57.34\%&57.280\%\\
+36&18.99\%&54.17\%&15 / 21&56.96\%&56.771\%\\\bottomrule
+\end{tabular}
+\end{center}
+Power figures are rounded. Caps are rounded upward. For $R=33$, the certified interval is contained in $[0.58441833,0.58441837]$. The gain over proportional allocation is about 37.58 percentage points. Even the winning design can miss more than four out of ten alternatives at its least favorable configuration.
+
+\sub{What improves, and what does not}
+The improvement concerns minimum power, not every possible completed table. If an alternative is supported mainly by outside labels, diverting checks inside can be costly. A design using only outside labels has minimum power just 5\% for this two-group question. At $b=0$, both $u=0$ and $u=20$ give the same outside observations, while one is null and the other exceeds the target. A constant 5\% coin attains the upper bound.
+
+For an actual audit, fix $R$ from the original tracing list and commit to the rule before sampling. The supplied calculator reports the prescribed rejection probability at each pair of observed counts. A prespecified independent random draw implements a fractional decision. The probability is neither a posterior nor a $p$-value. The guarantee does not apply to repeated attempts until a favorable decision appears.
+
+Appendix B.1 gives the worst-case cost of certainty. Main Section 28.1 gives a local certificate. Since logically conclusive positive cells are impossible under the null, setting their rejection probability to one cannot increase its size.
+\pg{B \quad Testing the proposed improvement}
+\sub{Completed mathematical comparison}
+We evaluated three allocations on every possible pair of unknown totals. For each of the four possible inside list sizes, there are $(R+1)390$ completions at the count level. Across sizes this gives 55,380 cases and 166,140 evaluations for three rules. These are mathematical possibilities, not independent observations. A second implementation using hypergeometric probability matrices reproduced the minima in Section A.4 from the saved decision weights.
+
+With 33 unresolved inside calls, these examples illustrate how the location of the evidence matters. Here $u$ counts untraced maternal calls inside and $b$ counts untraced paternal calls outside. Each row specifies one hypothetical underlying truth. Columns show rejection probabilities under repeated random audits of that fixed table.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$(u,b)$ & True advantage & Proportional & Equal & Optimized\\
+& (points)&3/33&18/18&13/23\\\midrule
+$(0,182)$&10.13&20.86\%&54.34\%&63.25\%\\
+$(10,87)$&10.11&26.17\%&57.69\%&59.00\%\\
+$(20,0)$&11.18&24.64\%&61.82\%&81.25\%\\\bottomrule
+\end{tabular}
+\end{center}
+Across all qualifying alternatives, the optimized minimum of 58.44\% exceeds the proportional minimum by 37.58 percentage points and the equal-allocation minimum by 4.11 points. The latter is the more demanding benchmark. Each minimum can occur at a different completion. No claim of pointwise superiority follows.
+
+\sub{Prospective blinded validation}
+Before opening labels, register the lists, sampling unit, budget, outcome definitions, error policy, test weights and comparison metrics. An independent custodian should retain verified parental origins and conceal the designated labels. Use identical eligible lists for the three methods and generate independent random permutations within each list. Give each method its required prefix of the same permutations. Score its decision against the complete table. Repeat with fresh permutations, reporting paired differences and uncertainty separately for true nulls and qualifying alternatives.
+
+Repetition on one table measures conditional performance only. To assess transfer, hold out additional independently verified cohorts and recalibrate for their denominators before unmasking. Report failures to resolve sampled calls. No blinded biological validation has been performed.
+
+
+\clearpage
+\fontsize{11}{13.5}\selectfont
+\pg{B.1 \quad How many checks would give certainty?}
+The 36-check design controls the risk of a false positive while seeking high power. Suppose instead that the auditor must always distinguish $\Delta\le0$ from $\Delta\ge0.10$, with either answer allowed in between. Keep the error-free individual checks of Section A.2. The auditor can choose the next unchecked call after each result.
+
+\sub{Theorem B.1. Exact worst-case cost}
+For $33\le R\le36$, precisely $R+315$ checks suffice in the worst case, even allowing adaptive choice. This gives 348, 349, 350 and 351 checks respectively. A fixed design attaining the bound checks every inside call and 315 outside calls.
+
+\textit{Proof.} Use the favorable counts $u$ inside (maternal) and $b$ outside (paternal). The integer score and its two decision regions are
+\[
+  57720\Delta=740u+78b-8348,\qquad
+  H_0:\ 740u+78b\le8348,\quad H_1:\ 740u+78b\ge14120.
+\]
+Write the raw score as $J=740u+78b$. With all inside labels known, 74 unseen outside calls leave score width $74\cdot78=5772$, exactly the separation. Hence ambiguity requires both boundary points. But equality at the lower boundary implies $u\le11$ and, after division by two and reduction modulo 39, $19u\equiv1\pmod{39}$. This requires $u\equiv37\pmod{39}$, which is impossible. If $y$ favorable outside labels are found, return $H_1$ when $740u+78y>8348$ and $H_0$ otherwise.
+
+For necessity, extend any shorter policy with unused checks until exactly 75 labels remain. Answer every inside query unfavorably and only the first 107 outside queries favorably. At least 314 outside calls have then been seen. Assigning every hidden call unfavorably gives $J=8346$, in the null. Assigning them all favorably gives at least $8346+75\cdot78=14196$, in the alternative. Both completions produce the same complete history, including the choices of the auditor. A guaranteed decision is impossible. Randomization cannot evade this bound for zero error, since there are finitely many completed labelings and a seed correct on all of them would give a deterministic policy. $\square$
+
+\sub{Why the single call matters}
+Leaving 74 calls hidden works only if all are outside. With even one inside, the same history permits an upper score of at least $8346+740+73\cdot78=14780$. Thus the optimal fixed split is unique. The integer restriction saves one check over a strict width bound.
+
+\pg{B.2 \quad What if false positives are forbidden?}
+With 36 checks the power guarantee in A.4 depends on allowing some false positives. A third standard quantifies this dependence. Retain the null and the ten-point alternative of B.1. Require zero probability of rejecting under every null completion, but only a strictly positive chance of rejection under each alternative. Power may be very small. Checks are exact and the policy sees only the identities and outcomes of previous checks, with no restrictions on where favorable labels may occur.
+
+\sub{Proposition B.2. The cost of any guaranteed chance of detection}
+For every $R=33,\ldots,36$, a fixed split sampled uniformly without replacement requires at least 120 checks. Taking 12 inside and 108 outside suffices. Allowing a random split reduces the minimum worst-case budget to 108. Adaptive choice cannot lower it further.
+
+\textit{Proof.} If a transcript contains $x$ favorable inside and $y$ favorable outside labels, it can trigger rejection with positive probability only when
+\[
+                        370x+39y>4174 .
+\]
+Otherwise assigning every unseen label adversely gives a null completion producing that same transcript with the same positive probability. The argument applies to randomised adaptive policies since earlier draws and decisions use only the observed history. Conversely the inequality certifies positivity for every completion.
+
+At $(u,b)=(20,0)$ at least 12 inside successes are necessary, and at $(0,182)$ at least 108 outside successes are necessary. Both alternatives exceed the required margin. A fixed split must allow both. With the proposed split, the most favorable sample has weight
+\[
+               370\min(u,12)+39\min(b,108).
+\]
+If either cap is reached, that contribution alone suffices. Otherwise the entire favorable weight is retained. This sample has positive probability.
+
+For a random split, the second alternative still forces a budget of at least 108. Draw 108 distinct labels uniformly from both lists combined. Any 108 favorable labels have weight at least $108\cdot39=4212$. If fewer exist, take them all as the certificate. For a fixed certificate of size $j\le108$ and $N=389+R$, its inclusion probability is
+\[
+                  \binom{N-j}{108-j}\big/\binom{N}{108}>0 .
+\]
+The minimum over the finite alternative set is positive. $\square$
+
+A chance of detection this small can be impractical. The result pinpoints why the 36-check test cannot retain positive minimum power at zero size.
+\definecolor{sea}{HTML}{006862}
+\newcommand{\nextpg}[2]{\clearpage\pdfbookmark[1]{#2}{ap.\thepage}{\small\sffamily\color{sea}#1\par}\sect{#2}\smallskip}
+\newcommand{\hd}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}}
+\newcommand{\claim}[1]{\par\smallskip{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\pf}{\par\textit{Proof.}\enspace}
+\newcommand{\done}{\hfill$\square$\par}
+\newcommand{\cc}[1]{\href{https://conjectures.claude.com/genome-gazing/#1}{\##1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\nextpg{C.1 \quad CONJECTURE 237}{Does stationarity predict a zero slope?}
+Anthropic examines whether weak selection or gene conversion helps maintain periodic DNA patterns in Bacteroidales. In one analysis the outcome is which allele is more frequent at a variable site. The predictor measures how well an allele fits the surrounding pattern. The methods describe logistic regression on biallelic variants after singleton exclusion, with 7--60 genomes per species in the initial set [C237, Fig.~3].
+
+The discussion states that a stationary mutational bias should give zero. It reports a pooled silent-site slope of 0.61, a phase-control slope of 0.03 and values 0.27--0.49 in a mutation-only simulation with $\theta=0.15$. The authors describe this diversity setting as higher than any measured. They also report clearly positive slopes in at least 16 of 17 species and persistence within A/T and G/C comparisons. The adjusted threshold of 0.45 was prespecified. The summary leaves the adjustment status of the 0.61 estimate unclear. The question is whether stationarity itself, or average diversity alone, supplies a general bound.
+
+\hd{Counterargument to the zero prediction}
+Consider a neutral stationary allele frequency $P$ with beta density $3p^2$ on $(0,1)$, corresponding to mutation parameters $(3,1)$. Sample seven copies independently given $P$. The chances of observing $k=2,3,4,5$ copies of allele 1 are proportional to
+\[
+ \binom{k+2}{2}=6,\ 10,\ 15,\ 21\quad\text{respectively}.
+\]
+After singleton and monomorphic counts are removed, the majority odds are $(15+21)/(6+10)=9/4$. Mirror the mutation parameters for the opposite score. At scores $\pm\log 3$ the logistic slope is $\log(9/4)/\log3\simeq0.7381$ with no selection. Thus a zero prediction needs more than time-independent rates.
+
+\textbf{Scope.} This counterexample uses a context score equal to log mutation odds. It does not reproduce the catalogue's score, fit its simulation or explain the reported observations. A defensible narrower prediction is that the slope tends to zero at fixed sample size as the mutation scale vanishes. Sections C.2--C.5 examine that limit and its dependence on sample size. Section C.6 tests the model. Appendix D examines directional robustness.
+
+\nextpg{C.1 \quad MODEL}{What the counterexample assumes}
+\hd{A neutral model with recurrent mutation}
+Label alleles 1 and 0 independently of their observed counts. Let $P$ denote the population frequency of allele 1. In a neutral two-allele diffusion use the generator
+\[
+ \mathcal L f(p)=\tfrac12 p(1-p)f''(p)
+ +\tfrac12\{a(1-p)-bp\}f'(p),\qquad a,b>0 .
+\]
+The two mutation parameters are constant in time. No fitness term appears. The stationary density $\pi$ is proportional to $p^{a-1}(1-p)^{b-1}$, since
+\[
+ [p(1-p)\pi(p)]'=[a(1-p)-bp]\pi(p).
+\]
+This is the zero-current equation with the usual conservative boundaries [14].
+
+Given $P$, draw $n$ independent copies and count the ones in $K$. Integration gives
+\[
+ p_k=\pr(K=k)=\binom nk\frac{(a)_k(b)_{n-k}}{(a+b)_n},
+ \qquad (v)_j=\prod_{i=0}^{j-1}(v+i).
+\]
+Here $(v)_0=1$. The independent sample is an idealisation. Shared ancestry among sampled strains, alignment filters and variation in coverage all matter in a fitted analysis. This model tests the logical force of stationarity.
+
+\hd{A test before looking at the result}
+For the $(3,1)$ example, $p_k$ is proportional to $(k+1)(k+2)$ for every fixed $n$. After the same filter the majority probabilities for five, seven and nine copies are $5/8$, $9/13$ and $85/116$. These are synthetic predictions. They can be checked without any fitted coefficient.
+
+For a real analysis, specify the eligible population and score orientation before sampling. Compare the observed proportions with the model's permitted range and preserve the number of sites that failed the filter. Losing that denominator can make a proposed explanation harder to rule out. Sections C.3--C.5 give the ordering, the limiting counterexample and the joint test.
+
+\nextpg{C.2 \quad MAIN RESULT}{Exact odds after variant filtering}
+For integers $n,m$, keep counts $m\le K\le n-m$ and discard exact ties, where $1\le m<n/2$. Let $r=a/b>1$. Write $R_n$ for the conditional odds of a majority of ones among retained sites. There is at least one retained pair of counts.
+
+\claim{Theorem C.2 (stationary odds and a sharp scale bound)}
+For every such filter, $R_n>1$ and $R_n\to1$ as $b\downarrow0$ with $r$ fixed. For $n=7,m=2$,
+\[
+ R_7(r,b)=
+ \frac{(rb+3)(rb+2)\{(5+3r)b+22\}}
+ {(b+3)(b+2)\{(5r+3)b+22\}} . \tag{1}
+\]
+This function increases strictly in $b$, from 1 to $r^2(5+3r)/(5r+3)$. Consequently a local bound $b\le B$ gives the sharp upper odds $R_7(r,B)$, also for mixtures at fixed $r$.
+
+\pf For a retained $k>n/2$, cancellation gives
+\[
+ \frac{p_k}{p_{n-k}}=\prod_{j=n-k}^{k-1}\frac{rb+j}{b+j}.
+\]
+Each factor exceeds one and tends to one because $j\ge1$. The overall odds are a weighted mean of these ratios with weights proportional to $p_{n-k}$. For seven copies compute $(p_4+p_5)/(p_2+p_3)$ using $p_4/p_3=(rb+3)/(b+3)$, $p_5/p_4=3(rb+4)/[5(b+2)]$ and $p_2/p_3=3(b+4)/[5(rb+2)]$. This gives (1).
+
+Put $A=5+3r$, $D=5r+3$. The derivative of $\log R_7$ divided by $r-1$ is
+\[
+ \frac{3}{(rb+3)(b+3)}+\frac{2}{(rb+2)(b+2)}
+ -\frac{44}{(Ab+22)(Db+22)} .
+\]
+The second term dominates the last in magnitude. Subtracting $22(rb+2)(b+2)$ from $(Ab+22)(Db+22)$ gives positive coefficients $15r^2+12r+15$, $132(r+1)$ and $396$ in descending order. The limits follow directly. Mixture odds average component odds using the probabilities of retained minority outcomes as weights. A point mass at $B$ attains the upper bound. \done
+
+\nextpg{C.3 \quad SLOPE CALIBRATION}{What a positive slope can mean}
+Consider two equally frequent score classes $X=\pm\log r$. In the positive class take $(a,b)=(rb,b)$, and in the negative class interchange the two rates. The score therefore tracks the log mutation odds exactly. The biological assumption is that context affects mutation in the direction measured by fit. This assumption must be checked independently. Stationarity neither demands nor forbids it.
+
+Let $Y$ indicate a majority for allele 1. Exchange of labels complements its conditional probability and preserves retention. The population logistic regression on the two scores has intercept zero and slope
+\[
+ \beta(b)=\frac{\log R_7(r,b)}{\log r}.
+\]
+Indeed the fitted logits at the two scores are opposites. This saturated two-point design removes approximation error from regression.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Scale $b$ & Majority odds & Slope & Pairwise diversity\\
+\midrule
+0.0100 & 1.0148 & 0.0134 & 0.0144\\
+0.1000 & 1.1463 & 0.1243 & 0.1071\\
+0.2500 & 1.3570 & 0.2779 & 0.1875\\
+0.5000 & 1.6839 & 0.4743 & 0.2500\\
+0.726880 & 1.9545 & 0.6100 & 0.2790\\
+1.0000 & 2.2500 & 0.7381 & 0.3000\\
+\bottomrule
+\end{tabular}\par
+{\small Synthetic example with $r=3$, $n=7$ and $2\le K\le5$.}
+\end{center}
+
+Theorem C.2 gives a unique scale producing 0.61 on this score scale. Scaling the predictor changes a slope. This numerical agreement is illustrative and cannot be interpreted as a fit to the catalogue's predictor. In particular, we have not reproduced the distribution of flanking scores, population structure or covariate adjustment.
+
+A control score independent of $(X,K)$ has zero population association even among retained sites, since retention depends only on $K$. This illustrates why destroying a correlation with context can remove either signal. A physical phase shift may retain some dependence. Establishing its effect requires the actual sequence context.
+
+\nextpg{C.3 \quad EXTENSION}{An exact logistic curve at many scores}
+Two points cannot distinguish a straight line from a nonlinear curve. Would a larger collection of scores resolve the issue? The answer depends on whether the overall mutation scale is constrained across contexts.
+
+\claim{Theorem C.2a (a finite score design)}
+Fix $n,m$ as in Theorem C.2 and a finite collection of real scores $x$. For any $0<\gamma<1$ there is a neutral stationary model with mutation odds $a_x/b_x=e^x$ and positive, score-dependent scales such that
+\[
+ \pr(K>n/2\mid x,\ \text{retained})=
+ \frac{e^{\gamma x}}{1+e^{\gamma x}}
+\]
+at every score. At least two distinct scores identify the population logistic slope $\gamma$. The result holds for arbitrary positive frequencies of the scores before filtering.
+
+\pf For $x>0$ put $r=e^x$. As $b$ decreases to zero the odds tend to one by Theorem C.2. As $b$ increases without bound each paired ratio tends to $r^{2k-n}\ge r$ for $k>n/2$. Consequently the lower limit of the overall odds is at least $r$. The odds are continuous at every positive scale. Since $1<r^{\gamma}<r$, some finite positive scale attains the desired odds. For $x<0$ interchange the labels in the construction for $-x$. At zero use equal rates. All scores have positive retention, and the conditional logits are exactly $\gamma x$. \done
+
+\hd{What makes the result possible}
+There is one free mutation scale for each absolute score. All rates remain fixed over time. This is a deliberately flexible alternative. It does not show that nature chooses these scales, or that the catalogue score measures log mutation odds. It shows why checking linearity of the observed logits cannot by itself remove this alternative. A common scale across contexts, independently measured rate bounds, or full count distributions impose extra restrictions.
+
+The construction fixes one sample size and filter throughout. It need not fit the same score at several sample sizes with the same rates. A common underlying population gives a sharper test.
+
+\nextpg{C.3 \quad A COMMON POPULATION}{A prediction across sample sizes}
+A separate fit for every score can match a prescribed logistic curve. A more demanding comparison uses the same distribution of site frequencies twice. For example, take random subsamples of five and seven copies from eligible sites before applying either count filter. The two samples may overlap. Only their marginal sampling laws enter the argument.
+
+\claim{Theorem C.2b (a strict ordering after filtering)}
+Orient each site toward the favoured allele. Suppose the population frequency $P$ has density $g$ on $(0,1)$ with $g(p)\ge g(1-p)$ for $p>1/2$, strictly on a set of positive measure. Given $P$, draw binomial counts of size $n$. Let $Q_n$ be the probability of a favoured majority conditional on $2\le K\le n-2$. Then
+\[
+                        Q_7>Q_5>1/2 .
+\]
+This covers any common mixture of beta densities with $a>b>0$, even with varying odds, since the reflected density ratio for each component is $[p/(1-p)]^{a-b}$.
+
+\pf Given $p$, write $z=p(1-p)$ and $h=2p-1$. Let $S_n(p)$ be the retention probability and $D_n(p)$ the probability of a retained majority minus that of a retained minority. Expanding the binomial probabilities gives
+\[
+\begin{array}{ll}
+ S_5=10z^2,& D_5=10hz^2,\\
+ S_7=z^2(21-28z),& D_7=hz^2(21+14z).
+\end{array}
+\]
+Thus $\E S_7<(21/10)\E S_5$. By reflection,
+\[
+ \E[D_7-(21/10)D_5]
+ =14\int_{1/2}^1 h z^3 [g(p)-g(1-p)]\,dp>0 .
+\]
+The same argument gives $\E D_5>0$. Divide the inequalities using $2Q_n-1=\E D_n/\E S_n$. \done
+
+For one uniform five-subset of the same seven, a retained five necessarily comes from a retained seven. Screening out failed sevens first therefore preserves $Q_5$ for this nested design. Conditioning a separate five-copy draw on a qualifying seven can change the site weights. So can repeatedly drawing subsets until one passes. Inference must account for shared sites and dependent draws. These are population predictions, not reported catalogue estimates.
+
+\nextpg{C.3 \quad A BOUNDARY CASE}{When vanishing rates leave a signal}
+The small-rate statement in Theorem C.2 fixes sample size. Its limit is not uniform over all sample sizes. Allowing sample size to grow changes the answer.
+
+\claim{Proposition C.2c}
+Fix $r>1$ and $c>0$. Along odd $n\to\infty$ take $b=c/\log n$ and $a=rb$. Excluding monomorphic sites and singletons in both directions gives
+\[
+ \lim_{n\to\infty}R_n=\frac{r(1-e^{-c})}{1-e^{-rc}}>1 .
+\]
+Both mutation parameters tend to zero.
+\pf Let $T=a+b$. The probability of a zero count is
+\[
+ p_0=\frac1{1+r}\prod_{j=1}^{n-1}\left(1-\frac{a}{j+T}\right).
+\]
+The logarithm of the product is $-a\sum_{j=1}^{n-1}1/j+O(aT+a^2)$ by Taylor expansion and summability of $j^{-2}$. Consequently $p_0\to e^{-rc}/(1+r)$, and label exchange gives $p_n\to re^{-c}/(1+r)$. Also $p_1/p_0=na/(n-1+b)\to0$ and likewise $p_{n-1}/p_n\to0$.
+
+For $Z=K/n$, $\E Z=r/(1+r)$ and
+\[
+ \E[Z(1-Z)]=(1-1/n)\frac{ab}{T(T+1)}\to0.
+\]
+Since $|1_{\{Z>1/2\}}-Z|\le2Z(1-Z)$, the unfiltered probability of a majority tends to $r/(1+r)$. Subtract the excluded masses in each direction and divide. Strict concavity of $1-e^{-u}$ for positive $u$ gives the strict inequality. \done
+
+At $r=3$ and $c=\log 2$, the limit is $12/7$. This is a sequence of stationary models with changing parameters across designs. It is not a time trend within one population. Section C.4 gives a uniform bound for fixed sample size.
+
+\nextpg{C.3 \quad NINE COPIES}{A restriction that survives rate mixtures}
+The comparison from seven to nine copies reaches sample sizes represented by the range in the catalogue. It requires a different inequality. Keep the same eligible population and filter as in Theorem C.2b.
+
+\claim{Corollary C.2d}
+For any common mixture of beta laws with parameters $a>b>0$, one has $Q_9>Q_7$. In particular the ordering $Q_5<Q_7<Q_9$ requires no common mutation scale across sites.
+
+\pf Retain the notation $D_n$ from Theorem C.2b. Direct binomial expansion gives $D_9=hz^2(36-24z+78z^2)$. The polynomial
+\[
+ 3(36-24z+78z^2)-4(21+14z)=24-128z+234z^2
+\]
+is strictly positive by its negative discriminant. Reflection therefore gives $3\E D_9>4\E D_7$.
+
+Let $M_n$ denote the probability of a retained minority for one beta component, before conditioning on retention. Summing counts $2,3$ for seven copies and $2,3,4$ for nine gives $M_9/M_7=N/Z$, with
+\begin{align*}
+ N&=(b+4)\{36(b+5)(b+6)+84(a+2)(b+5)\\
+  &\hspace{42mm}+126(a+2)(a+3)\},\\
+ Z&=(a+b+7)(a+b+8)\{21(b+4)+35(a+2)\}.
+\end{align*}
+Putting $d=a-b>0$ yields
+\begin{align*}
+ 4Z-3N={}&158b^3+448b^2d+1390b^2+406bd^2+2842bd\\
+         &+3628b+140d^3+1204d^2+4480d+2384>0 .
+\end{align*}
+Average over components to obtain $3\bar M_9<4\bar M_7$. The conditional majority odds equal $1+\E D_n/\bar M_n$, proving the result. \done
+
+The inequality concerns a favoured allele defined before sampling, with the same orientation and mutation preference in every component. If sites are reclassified from their observed outcomes, or if sample availability changes the site mixture, this argument no longer applies. The ordering can also arise under selection. It tests a distributional restriction and cannot identify the cause of the asymmetry.
+
+\nextpg{C.4 \quad ASCERTAINMENT}{A bound that survives variation across sites}
+Sites that pass a frequency filter need not resemble typical genomic sites. Let $s(b)=\pr(2\le K\le5\mid b)$ and $q(b)=R_7/(1+R_7)$ in the positive class. Use the same distribution $G$ of scales in each score class. The observed probability and the unfiltered pairwise diversity are
+\[
+ \bar q=\frac{\int s(b)q(b)\,dG}{\int s(b)\,dG},\quad
+ \bar H=\int H(b)\,dG,\quad
+ H(b)=\E[2P(1-P)]=\frac{2rb}{(r+1)((r+1)b+1)}.
+\]
+
+\claim{Theorem C.3 (what average diversity leaves open)}
+Fix $r>1$. Any $q_*$ strictly between $1/2$ and $q(\infty)$ is attainable at arbitrarily small positive $\bar H$, using only positive scales. If at most a fraction $\eta$ of \emph{retained} sites have $b>B>0$, then
+\[
+ \bar q\le(1-\eta)q(B)+\eta q(\infty). \tag{2}
+\]
+This supremum is sharp for $0\le\eta\le1$.
+
+\pf Choose $b_1$ with $q(b_1)>q_*$. Take $b_0$ small enough that $q(b_0)<q_*$. Give the high class retained weight
+$\lambda=(q_*-q(b_0))/(q(b_1)-q(b_0))$. Its required genomic weight is
+\[
+ w=\frac{\lambda s(b_0)}{(1-\lambda)s(b_1)+\lambda s(b_0)}.
+\]
+Substitution yields $\bar q=q_*$. The count formula gives $s(b_0)\to0$ as $b_0\to0$, while $\lambda$ tends to a number strictly between zero and one. Thus $w\to0$ and $\bar H\to0$. For (2) split the retained population at $B$ and apply monotonicity. Mix $B$ with increasingly large finite scales at retained weight $\eta$ using the same conversion. \done
+
+\textbf{Cost of the construction.} The retained fraction also tends to zero. A measured yield can exclude this explanation. No conversion from the simulation parameter $\theta$ to $H$, $b$ or $a+b$ is assumed or established here.
+
+\nextpg{C.4 \quad FURTHER TESTS}{How to constrain the neutral alternative}
+\hd{A uniform bound for any fixed sample size}
+For $r>1$ and scale $b\le B$, the paired ratios in Theorem C.2 give a simple bound even without a monotonicity theorem for the aggregate odds. Since $\log(1+t)\le t$ for $t\ge0$,
+\[
+ 0<\log R_n\le (r-1)B\sum_{j=m}^{n-m-1}\frac1j .
+\]
+Indeed each factor is $1+(r-1)b/(b+j)$ and every product uses a subset of the displayed indices. The bound also holds for mixtures at fixed $r$ under the same cap, because the overall odds are weighted averages. Hence a uniform local small-rate assumption justifies a near-zero prediction quantitatively, with explicit dependence on the sample and filter.
+
+\hd{A check using the count spectrum}
+For seven genomes with one scale per positive score and no further filtering, the retained counts give two ratios that the fitted majority slope discards. Write $u=p_4/p_3$ and $v=p_5/p_2$. Under the model,
+\[
+ u=\frac{rb+3}{b+3},\qquad
+ b=\frac{3(u-1)}{r-u},\qquad
+ v=u\frac{(rb+2)(rb+4)}{(b+2)(b+4)}.
+\]
+Thus $1<u<r$ and the middle two counts predict the outer ratio once $r$ is independently specified. A violation rejects this one-scale model even if it matches the logistic slope. Heterogeneity within a score class requires the mixture analysis instead. Estimated count ratios also require uncertainty intervals.
+
+\hd{A numerical illustration of dilution}
+For $r=3$ mix scale 1 with a lower scale using Theorem C.3 to maintain slope 0.61. At lower scale $0.01$ the required high-scale genomic fraction is about 18.06\%, mean diversity 0.0660 and retained fraction 0.0935. At lower scale $0.0001$ the corresponding values are 0.233\%, 0.000847 and 0.001200. These constructions predict very different yields. The denominator therefore provides a direct check on an otherwise invisible change in the model.
+\nextpg{C.5 \quad A SHARP TEST}{What filtered sites tell us about diversity}
+We now use two measured quantities together. Fix seven copies, $m=2$, mutation odds $r=3$ in the positive class and the mirrored design of Section C.3. The distribution $G$ on $0<b<\infty$ can be arbitrary. The eligible population must be the same for the retained fraction $S=\int s\,dG$ and the mean diversity $\bar H=\int H\,dG$. Let $x=\bar q$ denote the probability of the favoured allele having a majority conditional on retention, and $y=\bar H/S$. Neither coordinate is a mutation rate.
+
+\hd{Why a simpler test fails}
+An upper bound on the share of retained sites above $B$ is $\bar H/[S H(B)]$, by monotonicity of $H$ and $s\le1$. This bound is always useless. Given allele frequency $p$, put $z=p(1-p)\le1/4$. Direct expansion gives
+\[
+ \pr(2\le K\le5\mid p)=21z^2-28z^3\le(7/4)\,2z,
+\]
+because $21z-28z^2$ increases up to $1/4$ on this domain. Hence $y\ge4/7$ while $H(B)<1/2$. This corrects the first version's proposed use of that bound. The replacement below retains the majority outcome as well.
+
+\hd{A change of weights}
+Put $A(b)=9b^2+19b+11$. Summing the four beta-binomial probabilities gives
+\[
+ s(b)=\frac{21b(3b+1)A(b)}{8(2b+1)(4b+1)(4b+3)(4b+5)}.
+\]
+Write $D(b)=H(b)/s(b)$. Direct cancellation yields
+\[
+ q(b)=\frac{3(b+1)(3b+2)(7b+11)}{4(2b+3)A(b)},\quad
+ D(b)=\frac{4(2b+1)(4b+3)(4b+5)}{7(3b+1)A(b)}.
+\]
+The two coordinates $(x,y)$ are the averages of $(q,D)$ under the \emph{same} probability measure $s\,dG/S$. Every finite mixture with retained weights $\lambda_i$ is possible. Take genomic weights proportional to $\lambda_i/s(b_i)$. This inverse weighting is essential for sharpness.
+
+\nextpg{C.5 \quad IDENTIFIED REGION}{Exact bounds for arbitrary mixtures}
+Theorem C.2 makes $f(q(b))=D(b)$ a well-defined curve. Extend by limits to the left endpoint $(1/2,60/77)$ and the right endpoint $(Q,L)=(7/8,128/189)$. Let $C$ join those endpoints:
+\[
+ C(x)=60/77-(1696/6237)(x-1/2).
+\]
+Let $t$ be the unique positive zero of
+\[
+ P(w)=204w^4+432w^3-289w^2-1096w-532,
+\]
+and put $a=q(t)$. Numerically $t\simeq1.58221447$ and $a\simeq0.73578647$. The polynomial has one sign change, $P(0)<0$ and $P(2)>0$, proving existence and uniqueness by Descartes' rule.
+
+\claim{Theorem C.3a (exact two-coordinate region)}
+For $1/2<x<Q$ define
+\[
+ F(x)=\begin{cases}
+ f(x),&x\le a,\\
+ f(a)+(x-a)(L-f(a))/(Q-a),&x>a.
+ \end{cases}
+\]
+The attainable ratios $y$ at fixed $x$ are precisely
+\[
+ \boxed{\quad [F(x),C(x))\quad (x\le a),\qquad
+ (F(x),C(x))\quad(x>a).\quad}
+\]
+Equality at the lower end requires a single scale. No other $x$ is attainable. This describes the two coordinates only, leaving $S$ free. Feasibility at a separately prescribed $S$ would require another constraint.
+
+\hd{Proof of the upper boundary}
+Substitution gives a strict gap for every finite positive scale:
+\[
+ C(q(b))-D(b)=
+ \frac{20b(123b^2+548b+532)}{891(2b+3)(3b+1)A(b)}>0 .
+\]
+Averaging proves $y<C(x)$. For any interior $x$ take scales $\epsilon,M$ with $q(\epsilon)<x<q(M)$ and retained weight $(x-q(\epsilon))/(q(M)-q(\epsilon))$ on $M$. As $\epsilon\downarrow0$ and $M\uparrow\infty$, these mixtures maintain $x$ exactly and approach $C(x)$.
+
+\nextpg{C.5 \quad PROOF}{A polynomial certificate for the lower bound}
+For $0<w\le t$ let $\ell_w$ be the tangent at $q(w)$, with slope $D'(w)/q'(w)$. Define
+\begin{align*}
+ V(w)&=141w^4+834w^3+1778w^2+1628w+539,\\
+ J(w)&=216w^4-86w^3-2412w^2-3762w-1561,\\
+ K(w)&=-123w^4-1096w^3-2945w^2-3122w-1120.
+\end{align*}
+Differentiation gives $q'(w)=3V(w)/[4(2w+3)^2 A(w)^2]>0$. Clearing denominators and collecting powers of $b$ gives the identity
+\[
+ D(b)-\ell_w(q(b))=
+ \frac{-20(b-w)^2\{P(w)b^2+J(w)b+K(w)\}}
+ {(2b+3)(3b+1)(3w+1)^2 A(b)V(w)} .
+\]
+The archive checks this equality by exact polynomial arithmetic. Here $P(w)\le0$, $K(w)<0$ and $J(w)<0$ since $216w^4\le864w^2$ for $w\le2$. Thus each line lies below the entire curve, with equality only at $b=w$. At $w=t$ the quadratic coefficient vanishes, so the gap tends to zero as $b\to\infty$. The line $\ell_t$ therefore passes through $(Q,L)$.
+
+For $x\le a$ use $w=q^{-1}(x)$ and average the tangent inequality. Equality requires the retained law, hence also the genomic law, to concentrate at $w$. For $x>a$ use $w=t$. Equality would require $x=a$, a contradiction. A mixture of $t$ and $M$ with retained weight $(x-a)/(q(M)-a)$ on $M$ approaches the lower line as $M\to\infty$.
+
+Finally choose two finite retained mixtures at the desired $x$ with ratios on either side of any interior value. Interpolating their retained weights achieves that value exactly, and inverse weighting gives a genomic law. Strict monotonicity and the endpoint limits of $q$ exclude all other $x$. \done
+
+\textbf{Why the endpoint conventions matter.} An exact observation on the upper line rejects every finite-scale mixture even though feasible mixtures approach it arbitrarily closely. A statistical test must account for the sampling error in both coordinates.
+
+\nextpg{C.5 \quad READING THE BOUNDS}{Which majority probabilities fit the record?}
+The shaded region contains the possible combinations of majority probability and diversity divided by yield in Theorem C.3a. Its left and right tips correspond to limits of mutation scales. Both tips are excluded. The horizontal position is a probability, not a fitted regression slope.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ink] (0,0)--(11.25,0) (0,0)--(0,5.65);
+\draw[ink] (0.00000,0.00000) -- ++(0,-.10) node[below] {$0.5$};
+\draw[ink] (2.93333,0.00000) -- ++(0,-.10) node[below] {$0.6$};
+\draw[ink] (5.86667,0.00000) -- ++(0,-.10) node[below] {$0.7$};
+\draw[ink] (8.80000,0.00000) -- ++(0,-.10) node[below] {$0.8$};
+\draw[ink] (11.00000,0.00000) -- ++(0,-.10) node[below] {$0.875$};
+\draw[ink!17] (0.00000,0.46667) -- (11.00000,0.46667); \node[left,ink] at (0.00000,0.46667) {$0.68$};
+\draw[ink!17] (0.00000,1.40000) -- (11.00000,1.40000); \node[left,ink] at (0.00000,1.40000) {$0.70$};
+\draw[ink!17] (0.00000,2.33333) -- (11.00000,2.33333); \node[left,ink] at (0.00000,2.33333) {$0.72$};
+\draw[ink!17] (0.00000,3.26667) -- (11.00000,3.26667); \node[left,ink] at (0.00000,3.26667) {$0.74$};
+\draw[ink!17] (0.00000,4.20000) -- (11.00000,4.20000); \node[left,ink] at (0.00000,4.20000) {$0.76$};
+\draw[ink!17] (0.00000,5.13333) -- (11.00000,5.13333); \node[left,ink] at (0.00000,5.13333) {$0.78$};
+\fill[sea!13] plot coordinates {(0.00000,5.09697) (0.16991,4.77379) (0.33517,4.48426) (0.49596,4.22387) (0.65244,3.98886) (0.80477,3.77605) (0.95308,3.58276) (1.09754,3.40669) (1.23826,3.24588) (1.37539,3.09864) (1.50904,2.96351) (1.63934,2.83922) (1.76640,2.72466) (1.89034,2.61885) (2.01125,2.52095) (2.12924,2.43019) (2.24441,2.34592) (2.35685,2.26754) (2.46665,2.19452) (2.57390,2.12640) (2.67867,2.06276) (2.78105,2.00321) (2.88111,1.94742) (2.97893,1.89509) (3.07458,1.84594) (3.16812,1.79972) (3.25961,1.75620) (3.34913,1.71519) (3.43673,1.67650) (3.52247,1.63994) (3.60641,1.60539) (3.68859,1.57268) (3.76907,1.54169) (3.84790,1.51230) (3.92513,1.48441) (4.00079,1.45792) (4.07495,1.43273) (4.14764,1.40875) (4.21890,1.38592) (4.28877,1.36415) (4.35729,1.34339) (4.42449,1.32356) (4.49042,1.30462) (4.55511,1.28651) (4.61858,1.26918) (4.68088,1.25259) (4.74203,1.23669) (4.80207,1.22144) (4.86101,1.20681) (4.91890,1.19277) (4.97576,1.17927) (5.03161,1.16630) (5.08648,1.15382) (5.14040,1.14181) (5.19338,1.13024) (5.24546,1.11909) (5.29665,1.10834) (5.34697,1.09797) (5.39645,1.08796) (5.44511,1.07829) (5.49296,1.06894) (5.54003,1.05991) (5.58633,1.05117) (5.63189,1.04271) (5.67671,1.03451) (5.72082,1.02658) (5.76423,1.01888) (5.80696,1.01142) (5.84903,1.00419) (5.89044,0.99716) (5.93122,0.99034) (5.97137,0.98371) (6.01092,0.97727) (6.04987,0.97101) (6.08823,0.96491) (6.12603,0.95899) (6.16327,0.95321) (6.19996,0.94759) (6.23612,0.94212) (6.27176,0.93678) (6.30689,0.93157) (6.34151,0.92650) (6.37564,0.92154) (6.40929,0.91671) (6.44247,0.91199) (6.47519,0.90738) (6.50746,0.90287) (6.53928,0.89847) (6.57067,0.89417) (6.60164,0.88996) (6.63218,0.88584) (6.66232,0.88181) (6.69206,0.87786) (6.72140,0.87400) (6.75036,0.87021) (6.77894,0.86650) (6.80715,0.86287) (6.83499,0.85931) (6.86248,0.85581) (6.88961,0.85239) (6.91640,0.84903)} -- (11.00000,0.33827) -- cycle;
+\draw[sea,very thick] plot coordinates {(0.00000,5.09697) (0.16991,4.77379) (0.33517,4.48426) (0.49596,4.22387) (0.65244,3.98886) (0.80477,3.77605) (0.95308,3.58276) (1.09754,3.40669) (1.23826,3.24588) (1.37539,3.09864) (1.50904,2.96351) (1.63934,2.83922) (1.76640,2.72466) (1.89034,2.61885) (2.01125,2.52095) (2.12924,2.43019) (2.24441,2.34592) (2.35685,2.26754) (2.46665,2.19452) (2.57390,2.12640) (2.67867,2.06276) (2.78105,2.00321) (2.88111,1.94742) (2.97893,1.89509) (3.07458,1.84594) (3.16812,1.79972) (3.25961,1.75620) (3.34913,1.71519) (3.43673,1.67650) (3.52247,1.63994) (3.60641,1.60539) (3.68859,1.57268) (3.76907,1.54169) (3.84790,1.51230) (3.92513,1.48441) (4.00079,1.45792) (4.07495,1.43273) (4.14764,1.40875) (4.21890,1.38592) (4.28877,1.36415) (4.35729,1.34339) (4.42449,1.32356) (4.49042,1.30462) (4.55511,1.28651) (4.61858,1.26918) (4.68088,1.25259) (4.74203,1.23669) (4.80207,1.22144) (4.86101,1.20681) (4.91890,1.19277) (4.97576,1.17927) (5.03161,1.16630) (5.08648,1.15382) (5.14040,1.14181) (5.19338,1.13024) (5.24546,1.11909) (5.29665,1.10834) (5.34697,1.09797) (5.39645,1.08796) (5.44511,1.07829) (5.49296,1.06894) (5.54003,1.05991) (5.58633,1.05117) (5.63189,1.04271) (5.67671,1.03451) (5.72082,1.02658) (5.76423,1.01888) (5.80696,1.01142) (5.84903,1.00419) (5.89044,0.99716) (5.93122,0.99034) (5.97137,0.98371) (6.01092,0.97727) (6.04987,0.97101) (6.08823,0.96491) (6.12603,0.95899) (6.16327,0.95321) (6.19996,0.94759) (6.23612,0.94212) (6.27176,0.93678) (6.30689,0.93157) (6.34151,0.92650) (6.37564,0.92154) (6.40929,0.91671) (6.44247,0.91199) (6.47519,0.90738) (6.50746,0.90287) (6.53928,0.89847) (6.57067,0.89417) (6.60164,0.88996) (6.63218,0.88584) (6.66232,0.88181) (6.69206,0.87786) (6.72140,0.87400) (6.75036,0.87021) (6.77894,0.86650) (6.80715,0.86287) (6.83499,0.85931) (6.86248,0.85581) (6.88961,0.85239) (6.91640,0.84903)};
+\draw[ink,dashed,thick] (0.00000,5.09697) -- (11.00000,0.33827) -- (6.91640,0.84903);
+\draw[ink!65,densely dotted] (4.73843,1.23761) -- (4.73843,3.04708);
+\fill[sea] (4.73843,1.23761) circle (2.55pt);
+\fill[sea] (6.91640,0.84903) circle (2.55pt);
+\draw[draw=ink,fill=white,line width=.65pt] (4.73843,3.04708) circle (2.55pt);
+\draw[draw=ink,fill=white,line width=.65pt] (0.00000,5.09697) circle (2.55pt);
+\draw[draw=ink,fill=white,line width=.65pt] (11.00000,0.33827) circle (2.55pt);
+\node[ink] at (5.5,-.88) {Majority probability $x$ among retained sites};
+\node[rotate=90,ink] at (-1.36,2.8) {Diversity divided by yield $y$};
+\node[sea] at (3.15,2.40) {Feasible};
+\node[ink] at (7.95,4.52) {Excluded};
+\draw[ink!65] (7.22,4.26) -- (6.2,2.46);
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure C.1.} Seven sampled copies, mutation odds three to one. The solid boundary is included except at its open tip. Dashed boundaries are excluded except for the filled contact point where the lower tangent meets the curve. The dotted segment marks the example in the next subsection. The drawing samples the analytic boundary. The exact inequalities govern membership.}
+
+\hd{What the projection omits}
+Moving vertically holds the conditional majority probability fixed. On the attained lower curve the scale is uniquely fixed, so the yield is fixed too. Inside the region the shaded area alone cannot settle a specified triple. Theorems C.3b and C.3c address that question.
+
+\nextpg{C.5 \quad INTERPRETATION}{A falsifiable example and its limits}
+In our synthetic two-score design a slope of 0.61 gives
+\[
+ x_*=\frac{3^{0.61}}{1+3^{0.61}}\simeq0.661538,\qquad
+ q^{-1}(x_*)\simeq0.726880 .
+\]
+Since $x_*<a$, the lower boundary is attained. The upper one is not. Theorem C.3a gives, with endpoints shown to six decimal places,
+\[
+  F(x_*)\le\bar H/S<C(x_*),\quad (F,C)(x_*)\simeq(0.696520,0.735295) .
+\]
+Use the exact expressions $F(x_*)$ and $C(x_*)$ for decisions. For instance, an exact ratio of $0.75$ or $0.69$ rules out the entire mixture family at this $x_*$, whereas $0.71$ is feasible. A test based on estimates should reject only when a joint confidence region for the two population quantities misses the model region. Its coverage must reflect the actual sampling design and dependence.
+
+For a separate local-rate test, (2) requires the retained fraction above $B=0.1$ to be strictly larger than
+\[
+ \frac{x_*-q(0.1)}{7/8-q(0.1)}\simeq0.37385848.
+\]
+This is an infimum. No finite scale attains $7/8$.
+
+\hd{Why this is not a fit to the catalogue}
+The synthetic design implies a 66.15\% favoured-majority probability among retained sites. The catalogue reports median proportions of 52.3\% and 50.7\% in different species sets. These medians and the synthetic conditional probability are different estimands. A pooled regression slope cannot be converted into those proportions without the score distribution and the pooling procedure.
+
+The source used monomorphic flanks, excluding the six nearest bases per side. A mutation model would need to explain that longer-range association after adjustment for nearby bases and gene composition. The source used block bootstraps and random-effects pooling. It reports a silent-site slope of 0.61 with interval 0.56--0.66 and a two-turn estimate of 0.63. These exceed the stated simulated range. A serious empirical comparison would reproduce the scoring and sampling process, calibrate mutation parameters independently and evaluate the separate directional evidence in Section D.1. The mathematical correction is that stationarity alone supplies no universal zero benchmark.
+
+\nextpg{C.5 \quad FIXING THE YIELD}{A feasible pair can conceal an impossible triple}
+Theorem C.3a lets the fraction $S$ of eligible sites retained vary. Once a denominator is reported, the model has an additional restriction. Continue to fix the seven-copy, three-to-one design. Write $x=\bar q$, $y=\bar H/S$ and let $\mu$ be the retained law. Then $\E_\mu[1/s(b)]=1/S$.
+
+\claim{Theorem C.3b (exact yield at fixed majority probability)}
+For $1/2<x<7/8$, with $y$ free, the possible yields are exactly
+\[
+                    0<S\le s(q^{-1}(x)).
+\]
+The maximum requires a single scale. Two finite scales suffice below the maximum.
+
+\pf Put $h(q(b))=1/s(b)$. With $A,V$ as in Section C.5, twice applying the differentiation operator $(q'(b))^{-1}d/db$ gives
+\[
+ h''(q(b))=\frac{1280(2b+3)^3 A(b)^3 U(b)}
+ {63 b^3(3b+1)^3 V(b)^3}>0,
+\]
+where the coefficients of $U$ in ascending order are
+\[
+ (1617,21879,122922,376262,684482,760668,
+ 510098,194584,36108,1936).
+\]
+Strict Jensen gives $1/S\ge h(x)$ with equality precisely at one scale. For a smaller yield, fix $M>q^{-1}(x)$ and take retained mass $(q(M)-x)/(q(M)-q(\epsilon))$ at $\epsilon$ and the rest at $M$. As $\epsilon$ decreases from $q^{-1}(x)$ toward zero, the mean of $1/s$ varies continuously from $h(x)$ to arbitrarily large values. Apply the intermediate value theorem and invert the two weights. \done
+
+\hd{An exact obstruction}
+At $x=q(1)=9/13$ the maximum yield is $13/30$. The ratio $y=7/10$ is strictly between $F(x)=9/13$ and $C(x)=8420/11583$. This pair is feasible. Adding $S=1/2$ makes it impossible, despite the implied $\bar H=7/20$ being below $3/8$. Even $S=13/30$ fails for this pair because the unique maximizing scale gives $y=9/13$.
+
+\nextpg{C.5 \quad JOINT FEASIBILITY}{An exact test for all three measurements}
+Write $d=\bar H$. Fix observed values $S>0,d,x$ in the same design. We adapt the truncated moment method [15] to positive finite scales. The resulting test uses six real numbers and two small matrices. Its purpose is to check joint feasibility, which separate bounds need not decide.
+
+\claim{Theorem C.3c (three measurements and three scales)}
+Define the degree-five polynomial
+\[
+ W(b)=(2b+1)(4b+1)(4b+3)(4b+5)(2b+3).
+\]
+For a polynomial $p(b)=\sum_{j=0}^5 p_j b^j$, set $\Lambda(p)=\sum_{j=0}^5p_j m_j$. The triple is attainable if and only if there are real $m_0,\ldots,m_5$ satisfying
+\[
+ \Lambda(W)=1,\quad\Lambda(Ws)=S,\quad
+ \Lambda(WH)=d,\quad\Lambda(Wsq)=Sx
+\]
+such that the two symmetric matrices
+\[
+ M=(m_{i+j})_{i,j=0}^2,\qquad N=(m_{i+j+1})_{i,j=0}^2
+\]
+are positive semidefinite and have the same kernel. Every feasible triple has a realisation on at most three strictly positive finite scales.
+
+For clarity, the other three polynomials in the test are
+\begin{align*}
+ Ws &=21b(2b+3)(3b+1)A(b)/8,\\
+ WH &=3b(2b+1)(2b+3)(4b+3)(4b+5)/2,\\
+ Wsq&=63b(b+1)(3b+1)(3b+2)(7b+11)/32.
+\end{align*}
+
+\hd{Proof of necessity}
+For a genomic law $G$, put $d\nu=dG/W$ and $m_j=\int b^j\,d\nu$. The six integrals are finite because $b^j/W$ is bounded on the positive half-line for $0\le j\le5$. The four equalities follow. The quadratic forms evaluate $\int p^2\,d\nu$ and $\int bp^2\,d\nu$ for polynomials of degree at most two. They are nonnegative and vanish for precisely the same polynomials because $b>0$ almost surely.
+
+\nextpg{C.5 \quad JOINT FEASIBILITY}{Recovering a distribution from the test}
+\hd{Proof of sufficiency}
+On $E=\R^3/\ker M$ use the inner product $\langle u,v\rangle=u^TMv$. The common kernel makes $u^TNv$ well-defined and positive definite on $E$. Hence there is a self-adjoint positive definite operator $T$ with $\langle u,Tv\rangle=u^TNv$. The space cannot be zero since otherwise all moments would vanish, contradicting $\Lambda(W)=1$.
+
+Let $e_0,e_1,e_2$ denote the images of the coordinate vectors. The first two columns of $N$ equal the last two columns of $M$. Therefore $Te_0=e_1$ and $Te_1=e_2$. For $k=i+j\le4$ with $0\le i,j\le2$,
+\[
+ \langle e_0,T^ke_0\rangle=\langle e_i,e_j\rangle=m_k .
+\]
+For $k=5$ use $\langle e_2,Te_2\rangle=N_{22}=m_5$. For each eigenvalue $\lambda$ give it the weight $\|\Pi_\lambda e_0\|^2$, with $\Pi_\lambda$ the orthogonal spectral projection. The resulting measure has all six prescribed moments. There are at most three eigenvalues, all finite and positive. Multiplying the weights by $W(\lambda)$ gives the required genomic law by the four equalities. \done
+
+\hd{Testing common kernels without a rank threshold}
+Equivalently, for some scalar $u\ge1$ require
+\[
+ \begin{pmatrix}M&N\\N&uI\end{pmatrix}\succeq0,\qquad
+ \begin{pmatrix}N&M\\M&uI\end{pmatrix}\succeq0 .
+\]
+Indeed the Schur complements require $M\succeq N^2/u$ and $N\succeq M^2/u$, which force equal kernels. Conversely, on the orthogonal complement of the common kernel both matrices are positive definite. A sufficiently large finite $u$ works there, and both inequalities hold on the kernel. These are affine matrix inequalities. A floating-point solver's tolerance alone cannot certify boundary feasibility. An exact witness or a rigorous infeasibility argument is needed.
+
+\nextpg{C.5 \quad STRESS TEST}{Why positivity alone gives a false answer}
+A common implementation shortcut is to check only that the two moment matrices are positive semidefinite. Here is a triple that passes that weaker test but is impossible in the stated model. Retain the notation of Theorem C.3c and take
+\[
+ S=13/60,\qquad d=3/20,\qquad x=9/13 .
+\]
+Then $d/S=9/13$. This is precisely the attained lower boundary at $q(1)=9/13$. The equality case of Theorem C.3a forces a point mass at $b=1$. That law has $S=13/30$, twice the required yield. Thus no positive-scale law works, even though the pair $(x,d/S)$ passes Theorem C.3a and the pair $(x,S)$ passes Theorem C.3b.
+
+\hd{How the weaker test is fooled}
+Form a formal measure with masses $1/(2W(0))$ at zero and $1/(2W(1))$ at one. Use its six moments for $\Lambda$. Each polynomial $Ws,WH,Wsq$ vanishes at zero. Evaluating at one gives half of each corresponding one-scale population summary after weighting. Thus the four linear equalities hold. Both matrices are positive semidefinite since both support points are nonnegative.
+
+Now take the coefficient vector $v=(-1,1,0)^T$ of $b-1$. Then
+\[
+ v^TMv=1/(2W(0))>0,\qquad v^TNv=0 .
+\]
+The shifted matrix misses the extra mass at zero. The equal-kernel test detects it. The scale zero is outside the assumed parameter space.
+
+\hd{Exact rejection versus sampling error}
+Replacing zero by a small positive scale in a genomic mixture with equal masses gives valid triples approaching the impossible one. An arbitrarily small numerical residual therefore cannot settle exact feasibility. Nor would observations near the boundary disprove the model without an analysis of sampling error. This example separates a logically exact criterion from a statistical decision.
+
+\nextpg{C.6 \quad TEST OF THE MODEL}{How to challenge the neutral explanation}
+The counterexample in Section C.1 settles a logical question. To test its relevance to observations, give the neutral alternative a chance to fail. The following prospective design tests the broader ordering in Sections C.3--C.5. It requires site-level data.
+
+\claim{1. Fix the population before inspecting outcomes}
+Choose one score stratum. Orient each site towards the allele favoured by independent mutation evidence. Require $a>b>0$ in that orientation and a common distribution of sites across sample sizes. Fix the eligible site count and exclusions. For the interval calculation below, sites must be independent, identically distributed draws from this population.
+
+\claim{2. Take one nested sample per site}
+Under the conditional binomial model, randomly order nine copies once. Use prefixes of lengths $n=5,7,9$. Record $K_n$, the favoured count, even for excluded observations. Retain at size $n$ exactly when $2\le K_n\le n-2$. Never redraw a failed prefix. Save the number retained $m_n$ and the number of retained majorities $y_n$ for each size.
+
+\claim{3. Quantify uncertainty jointly}
+Conditional on its own $m_n$, each $y_n$ is binomial with probability $Q_n$. For each size invert the two binomial tails at $0.05/6$ each to obtain an exact interval $[L_n,U_n]$. Use $[0,1]$ for zero retained sites. The union bound gives simultaneous coverage of at least 95\% despite dependence across prefixes. Linked or otherwise dependent sites require a separately justified sampling analysis.
+
+\claim{4. State the rejection rule in advance}
+Reject if $U_5\le1/2$, $U_7\le\max(1/2,L_5)$ or $U_9\le\max(1/2,L_5,L_7)$. On simultaneous coverage each inequality contradicts $1/2<Q_5<Q_7<Q_9$. This tests sampling, orientation and the mixture assumptions jointly. Agreement cannot establish the cause.
+
+\claim{5. Ask Claude to audit the conclusion}
+Supply the assumptions, counts and intervals. Request the violated inequality or an explicit statement of compatibility or uncertainty. Following E4 in the Third Edition, label the catalogue observations, the mathematical prediction and the proposed measurement separately. This audit is outside the 160-call trial.
+
+\nextpg{D.1 \quad ROBUSTNESS}{What an ancestral call changes}
+Here $y_i$ denotes the fit-favoured frequency called $p_i$ in main Section 20. The outgroup analysis in \cc{237} explicitly models polarisation error, uses projected spectra and reports a slope of 1.31 (1.14--1.49) for estimated selection coefficient versus fit under constant population size and a McDonald--Kreitman ratio of 1.37 (1.22--1.54). These bear on decay. The reported means concern the half of sites with the greatest change in fit. Our fixed-site test addresses only raw means. At each fixed biallelic site let $y_i$ be the frequency of the allele with better fit. Put it in $A$ if that allele is called derived and $B$ otherwise. For equal weights, the difference between the two derived-frequency means is
+\[
+ D=\bar y_A+\bar y_B-1.
+\]
+Flipping a call transfers its unchanged $y_i$ to the opposite list. The derived frequency becomes its complement and both denominators change.
+
+\claim{Proposition D.1 (sharp error budget)}
+Let $p=|A|$, $N=|A|+|B|$, $T=\sum y_i$. For every admissible removal of $r$ entries from $A$ and admission of $h$ from $B$ with $r+h\le k$ and $0<m=p-r+h<N$, evaluate
+\[
+ F_m(s)=s/m+(T-s)/(N-m)-1
+\]
+at the sums of the smallest $p-r$ entries of $A$ and smallest $h$ of $B$ combined, and likewise at the largest. The extremes over these evaluations are the exact bounds.
+\pf At fixed sizes the two subsets can be chosen independently, and $F_m$ is affine in the new sum. Both endpoints are attainable, including when its slope vanishes. \done
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Synthetic counts out of ten & $A$ & $B$ & Minimum $D$, $k=1$\\
+\midrule
+I & 3,7,7 & 2,2,4,8,8 & $1/60$\\
+II & 2,7,8 & 2,3,4,7,8 & $-1/60$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both rows give $D=7/150$, the same group sizes and the same pooled multiset. The first requires two errors to erase the sign, the second one. A split frequency histogram would permit this calculation by species. The eight reported directions do not supply those histograms. This sensitivity analysis assumes fixed sites and fit scores, and makes no estimate of actual calling error.
+
+\nextpg{D.2 \quad PRACTICAL GUIDE}{How to audit a Claude conjecture}
+Use the seven steps on page M2 of the Third Edition [1 in the main paper]. The worked example below is the directional comparison in \cc{237}. Section C.1 addresses its separate stationary-bias prediction. A result about one comparison need not settle the other.
+
+\claim{1. Write down the decision}
+Ask whether the difference of derived-frequency means stays strictly positive after at most one incorrect ancestral call. Count a tie as failure. Allow an undecided answer when a public summary leaves both verdicts possible.
+
+\claim{2. Specify who sees what}
+The analyst sees the eight pooled counts, the original group sizes and the sum in the improving group. A custodian sees the complete split. Each site has ten observations. Hold site membership and fit scores fixed.
+
+\claim{3. Enumerate compatible states}
+Select every triple from the eight positions with the required sum. Its complement forms the other group. Keep repeated count values. For each such split consider no move and each of the eight possible transfers. Recalculate both means after every transfer.
+
+\claim{4. Derive a rule}
+For each split record the smallest corrected difference. If every minimum is positive return YES. If none is positive return NO. Otherwise return UNKNOWN. NO means every split has some adverse correction. It need not be the same correction across splits.
+
+\claim{5. Challenge the rule}
+Try to find two splits with the same disclosed record and different answers. Print them together. If only one answer is possible, show why every competing state fails.
+
+\claim{6. Ask for the smallest useful addition}
+Request the largest count in the original improving group. Below we distinguish the cost of sending one fixed decision from the cost of retaining the margin for future decisions.
+
+\claim{7. Compare like with like}
+Test different prompts on identical records. Separately test a change in what is recorded. Keep the model, permitted tools and answer budget fixed. Log failures as well as successes. The code and trial materials are in the archive's \texttt{experiment} directory.
+
+\nextpg{D.2 \quad WORKED EXPERIMENT}{What one more count buys}
+The pooled counts are $2,2,3,4,7,7,8,8$. Group $A$ has three sites summing to 17. The only possible triples, ignoring permutations, are $(3,7,7)$ and $(2,7,8)$. Both give the original advantage $7/150$. Which survives a single erroneous call?
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Disclosed maximum in $A$ & Least margin & Greatest margin & Verdict\\
+\midrule
+Withheld & $-1/60$ & $1/60$ & UNKNOWN\\
+7 & $1/60$ & $1/60$ & YES\\
+8 & $-1/60$ & $-1/60$ & NO\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here each margin is already the worst result for one split, including no change. The two columns range over the splits still possible. The extra count resolves the ambiguity in either direction. A good method must be willing to withdraw an apparent advantage.
+
+\claim{Proposition D.2 (an exact one-error record)}
+For the $3+5$ design let $T$ be the sum of all eight counts, $s$ the sum in $A$, and $M$ its largest count. Let $W$ be 600 times the worst corrected difference. Then
+\[
+ W=\min\{20s+12(T-s),\ 15T,\ 10(T+2s-2M)\}-600 .
+\]
+\pf With no error, multiply the two means in Section D.1 by 600 to obtain the first expression. A move into $A$ gives two groups of four, so only $T$ matters. A move out of $A$ leaves sizes two and six. Moving count $v$ gives $30(s-v)+10(T-s+v)$ before subtracting 600. This decreases with $v$ and attains its minimum at $M$. \done
+
+\hd{How accurately must the count be kept?}
+With real reporting error bounded by $\eta<1/2$, rounding recovers the integer $M$. At $\eta=1/2$ the report 7.5 fits both rows above. No guaranteed decision exists then. This is the measurement-error test on page 5v2 applied to this record.
+
+\nextpg{D.2 \quad INFORMATION COST}{One bit now or two bits for later?}
+Assume the pooled multiset and $s$ are already shared. The custodian sees the full split and may send a deterministic fixed-length message. The receiver either needs the verdict now or must answer $W>c$ for any real threshold $c$ announced after the message.
+
+\claim{Theorem D.3 (sharp additional message size)}
+In this design one extra bit is necessary and sufficient for the fixed verdict. Exactly two extra bits are necessary and sufficient for all later thresholds.
+
+\pf The two splits on the preceding page force one bit for the sign. Sending the sign suffices. For the second task, sort the pool as $z_1\le\cdots\le z_8$. At most four distinct maxima can occur among triples with sum $s$.
+
+Indeed, a triple with maximum $z_3$ and sum $z_1+z_2+z_3$ is minimal. More generally, if any feasible triple uses only the first three indices, no strictly larger maximum is possible. If five different maxima occur, choose one representing triple per maximum. Their largest indices must therefore be $4,5,6,7,8$, with strictly increasing values. The first triple sums to at most $z_2+z_3+z_4$. Each later triple must contain index 1, since omitting it would give at least $z_2+z_3+z_j$ for $j>4$. Its other partner has value $s-z_1-z_j$. These four partner values strictly decrease. The partner for $j=5$ is among indices $2,3,4$, leaving at most three possible distinct partner values in that range or below, excluding index 1. This is impossible.
+
+Thus two bits give the rank of the actual maximum in the shared list of feasible maxima. Proposition D.2 then recovers $W$. For necessity take pool $(1,1,2,3,3,4,5,6)$ and $s=8$. Triples $(1,1,6),(1,2,5),(1,3,4),(2,3,3)$ yield $W=-310,-290,-270,-250$. Every pair is separated by some later threshold. Four messages are necessary. \done
+
+This is a central custodian with shared side information. The sender knows the entire split, unlike observers who see only one list each. One bit is sufficient if only the fixed verdict is needed.
+
+\nextpg{D.2 \quad COMPLETED COMPUTATION}{An exhaustive test on synthetic records}
+The count alphabet is $1,\ldots,9$. Sites are equally weighted, with three in $A$ and five in $B$. Each distinct pair of sorted multisets is counted once. This counts tables, not ordered label assignments. There are
+\[
+ \binom{11}{3}\binom{13}{5}=165\cdot1287=212{,}355
+\]
+tables. For each, the program evaluates all nine choices and independently checks Proposition D.2. It groups the tables by pooled multiset and $s$. It then groups them again with $M$ added.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Pooled & Pooled with $M$\\
+\midrule
+Distinct records & 146,635 & 191,427\\
+Records admitting both verdicts & 3,145 & 0\\
+Records admitting different worst margins & 36,819 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pooled records comprise 47,768 YES, 95,722 NO and 3,145 UNKNOWN decisions. The numbers admitting one, two, three and four different values of $W$ are respectively 109,816, 32,040, 4,637 and 142. Their sum is 146,635. The refined denominator increases because a single pooled record can split into several records.
+
+\hd{Comparison on the same denominator}
+If a binary answer is compulsory, assign each table weight one. For a pooled record $r$ containing $n_+(r)$ robust and $n_-(r)$ nonrobust tables, the best fixed label misses $\min(n_+,n_-)$ tables. Summing gives 3,280 unavoidable errors out of 212,355 tables, about 1.54\%. With $M$ the exact rule misses zero. If abstention is free, the pooled rule can instead defer every mixed record.
+
+\textbf{What was measured.} Exactly 865 mixed records have minimum zero. They require UNKNOWN because the test is strict. They measure the gain from recording information, with no inference about the prevalence of such cases in nature. No language model produced these scores. The prompt comparison on the next page is a separate proposed experiment.
+
+\nextpg{D.2 \quad PROPOSED CLAUDE TEST}{Does the method improve Claude's answers?}
+Use a paired design with two prompts and two records per problem. The ordinary prompt asks for careful arithmetic and checks. The Recorded Analysis prompt asks for all compatible splits, worst cases, attainable endpoints and opposing witnesses. Both give exactly the same task and output schema. Neither supplies the formula or the answers.
+
+\claim{1. Freeze the test}
+Use the supplied 40-case batch first. For replication commit a new seed before generating cases. There are 20 mixed, ten robust and ten nonrobust pooled cases. The two worked examples are excluded. For each pool draw one compatible split uniformly among distinct multiset splits, then reveal its maximum only in the refined condition. The stress set deliberately overrepresents ambiguity.
+
+\claim{2. Keep the four conditions separate}
+For each case run the ordinary and Recorded Analysis prompts once on the pooled record and once on the refined record. This gives 160 isolated calls in shuffled order. Use one fixed Claude version and reasoning setting, identical instructions outside the prompts, no tools, no memory and a common output cap. Record the settings and token use. Hide the answer key and earlier answers from every session.
+
+\claim{3. Save every response}
+Send exactly one file from \texttt{batch/prompts} per fresh session. Enter its raw answer against the matching ID in \texttt{responses.csv}. Use INVALID for an empty or failed call. No retries or hand corrections. Score only after all responses have been locked.
+
+\claim{4. Compare matched outcomes}
+The primary endpoint is an exact decision and both correct integer endpoints on the pooled record. For case $i$ let $R_i,C_i$ denote binary success under the method and control. Report $100\sum_i(R_i-C_i)/40$ percentage points, paired wins, losses and ties. Count unjustified definitive answers and invalid responses separately. Refinement changes the target answer. Within-prompt comparisons across records are descriptive.
+
+\claim{5. Decide what can be claimed}
+Call the pooled result favourable on this batch only if wins exceed losses without increasing either wrong definitive or invalid answers. Otherwise report the trade-off or lack of advantage. This tests one enumeration cue against general checks on this task. It cannot establish a benefit for the whole method. The 160 calls represent 40 case blocks.
+
+
+\nextpg{D.3 \quad INTERPRETATION}{What counts as an improvement?}
+Three changes to an analysis can look alike in a final accuracy table. The following comparisons separate them.
+
+\claim{Change the allocation}
+In the hotspot audit, keep the same 36 checks, the same false-positive ceiling and the same alternative. Moving from equal allocation to 13 inside and 23 outside raises the worst-case power by about 4.11 percentage points at $R=33$. The decision weights are optimized for each allocation. This is a joint comparison of sampling and decision rules.
+
+\claim{Change the record}
+In the eight-site exercise, keep the same underlying split and disclose one maximum. Before disclosure, 3,145 pooled records admit both decisions. Afterwards, every refined record fixes the verdict. Any analyst given only the original pool still faces the same logical obstruction.
+
+\claim{Change the prompt}
+Keep the information identical within each pair. A correct answer to an ambiguous problem must report ambiguity and give both attainable endpoints. Score both arms before examining the effect of disclosure. Only this comparison addresses the effect of the enumeration instruction on Claude. No model results are reported.
+
+\hd{Third Edition and additional sources}
+Reference [1] in the main paper supplies the procedure on M2 and the evidence distinctions on E4. Entry 5e motivates the search for compatible opposite answers. Entry 5g1 motivates the adaptive lower bound in B.1. Entries 5v1--5v2 guide the integer and rounding arguments. VIIa1 and the companion's FR-7 distinguish answering a fixed query from retaining enough information for later decisions. The proofs here use the stated models directly.
+
+
+[14] J.~M.~Ferguson and E.~O.~Buzbas. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6054576/}{Inference from the stationary distribution of allele frequencies in a family of Wright--Fisher models with two levels of genetic variability}. \emph{Theoretical Population Biology} 122 (2018), 78--87.
+
+[15] R.~E.~Curto and L.~A.~Fialkow. \href{https://hjm.math.uzh.ch/v017n4/0603CURTO.pdf}{Recursiveness, positivity, and truncated moment problems}. \emph{Houston Journal of Mathematics} 17(4) (1991), 603--635.
+
+
+\end{document}
